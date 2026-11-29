@@ -1162,6 +1162,125 @@
 .bubble-preview .bp-row.them .bp-bubble{ background:#fff; color:#3b2d4f; }
 .bubble-preview .bp-row.me .bp-bubble{ background:linear-gradient(135deg,#c9a7f0,#a87edb); color:#fff; }
 
+/* ===== 第五轮增强样式 ===== */
+/* 开屏密码门 */
+#passwordGate{ position:fixed; inset:0; z-index:9998; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+  background:radial-gradient(720px 720px at 50% 38%, #f4ecfe 0%, #e7d9f8 55%, #d9c6f2 100%); transition:opacity .5s ease, visibility .5s; }
+#passwordGate.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.pg-label{ font-size:15px; color:#7a5fa0; letter-spacing:.22em; text-indent:.22em; font-weight:600; }
+.pg-input{ width:min(260px,72vw); height:50px; border-radius:15px; border:1.5px solid rgba(150,110,200,.35); background:rgba(255,255,255,.88);
+  text-align:center; font-size:17px; color:#4a3567; outline:none; letter-spacing:.14em; }
+.pg-input:focus{ border-color:rgba(150,110,200,.7); }
+.pg-btn{ width:58px; height:58px; border-radius:50%; border:none; background:linear-gradient(140deg,#f8cfdc,#f2b3ca);
+  box-shadow:0 10px 22px -6px rgba(220,130,170,.55); display:grid; place-items:center; cursor:pointer; transition:transform .12s; }
+.pg-btn:active{ transform:scale(.92); }
+.pg-btn svg{ width:24px; height:24px; fill:#fff; }
+.pg-error{ font-size:12px; color:#d16a8a; min-height:16px; }
+@keyframes pgShake{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-7px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-5px);} 80%{transform:translateX(5px);} }
+.pg-input.shake{ animation:pgShake .45s ease; border-color:#e08aa8; }
+
+/* 聊天房间米白全屏 + 顶栏下移 */
+.chat-view.in-room{ background:#fcf9f2 !important; }
+.chat-room{ background-color:#fcf9f2; }
+.chat-room-header{ padding-top:calc(env(safe-area-inset-top, 20px) + 18px) !important; }
+@media (max-width:520px){
+  .chat-view.in-room{ inset:0 !important; border-radius:0 !important; }
+  .chat-room-header{ padding-top:calc(env(safe-area-inset-top, 20px) + 14px) !important; }
+}
+.chat-room-title.typing{ color:#8f5fc9; font-size:13.5px; }
+
+/* 问卷：鹅黄留言纸条 */
+.msg-survey{ background:#fbf2c8 !important; border:1px solid #eeda9a !important; border-radius:4px 16px 16px 16px !important;
+  padding:14px 14px 12px !important; max-width:78%; box-shadow:0 6px 16px -8px rgba(180,150,60,.35); position:relative; }
+.msg-survey::before{ content:""; position:absolute; top:-6px; left:14px; width:38px; height:11px; background:rgba(232,204,120,.55); border-radius:2px; transform:rotate(-3deg); }
+.msg-survey-title{ font-size:14px; font-weight:800; color:#5a4a20; margin-bottom:10px; line-height:1.5; }
+.msg-survey-opt{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; text-align:left; padding:8px 11px;
+  border-radius:9px; border:1px solid #e6d387; margin-bottom:6px; background:#f3e5a6; font-size:13px; color:#5a4a20; cursor:pointer; font-family:inherit; }
+.msg-survey-opt.selected{ background:#fbf4d6; border-color:#eadfa8; color:#8a7a3a; }
+.msg-survey-opt .sv-check{ font-weight:800; color:#b09a3a; flex-shrink:0; }
+.msg-survey-opt.disabled{ pointer-events:none; }
+.msg-survey-status{ font-size:10.5px; color:#a8945a; margin-top:6px; }
+
+/* 一起睡觉：米白全屏浅色主题 */
+#sleepOverlay{ background:#fcf9f2; color:var(--sleep-ink,#2f2a33); backdrop-filter:none; }
+#sleepOverlay .sleep-bg-layer{ opacity:.5; }
+#sleepOverlay .sleep-top{ padding-top:calc(env(safe-area-inset-top, 20px) + 14px); }
+#sleepOverlay .sleep-top button{ background:rgba(60,45,90,.08); color:var(--sleep-ink,#2f2a33); }
+#sleepOverlay .sleep-timer{ font-size:clamp(56px, 17vw, 72px); font-weight:250; color:var(--sleep-ink,#2f2a33); text-shadow:none; }
+#sleepOverlay .sleep-timer-label{ color:var(--sleep-ink,#2f2a33); opacity:.55; }
+#sleepOverlay .sleep-av{ width:clamp(120px, 32vw, 138px); height:clamp(120px, 32vw, 138px); border:3px solid rgba(255,255,255,.92);
+  box-shadow:0 12px 30px rgba(90,70,130,.22); background:#e8ddf5; font-size:44px; }
+#sleepOverlay .sleep-names{ color:var(--sleep-ink,#2f2a33); font-size:14px; opacity:.9; }
+#sleepOverlay .sleep-player{ background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
+  backdrop-filter:blur(16px) saturate(150%); -webkit-backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 8px 26px rgba(80,60,120,.12); color:var(--sleep-ink,#2f2a33); margin-bottom:calc(20px + env(safe-area-inset-bottom,0px)); }
+#sleepOverlay .sleep-player .sp-title{ color:var(--sleep-ink,#2f2a33); }
+#sleepOverlay .sleep-player .sp-sub{ color:var(--sleep-ink,#2f2a33); opacity:.6; }
+#sleepOverlay .sleep-player button{ color:var(--sleep-ink,#2f2a33); display:grid; place-items:center; width:34px; height:34px; }
+#sleepOverlay .sleep-player button svg{ width:21px; height:21px; fill:currentColor; }
+#sleepOverlay .sleep-side{ background:rgba(252,249,242,.98); box-shadow:-12px 0 34px rgba(90,70,130,.18); }
+#sleepOverlay .sleep-side h4{ color:#4a3567; }
+#sleepOverlay .sleep-side .ss-btn{ border:1px solid rgba(120,90,170,.2); background:#fff; color:#4a3567; }
+#sleepOverlay .sleep-side .ss-desc{ color:#8b7aa8; }
+#sleepOverlay .sleep-side textarea{ border:1px solid rgba(120,90,170,.2); background:#fff; color:#4a3567; }
+#sleepOverlay .sleep-list{ background:rgba(252,249,242,.98); }
+#sleepOverlay .sleep-list-head{ color:#4a3567; }
+#sleepOverlay .sleep-list-head button{ color:#8b7aa8; }
+#sleepOverlay .sleep-list li{ color:#5a4a75; }
+#sleepOverlay .sleep-list li.active{ background:rgba(143,95,201,.14); color:#4a3567; }
+#sleepOverlay .sleep-list li .sl-del{ color:#b3a6c9; }
+@media (max-width:520px){
+  #sleepOverlay{ inset:0; border-radius:0; }
+  #sleepOverlay .sleep-side{ border-radius:0; }
+  #sleepOverlay .sleep-list{ border-radius:22px 22px 0 0; }
+}
+.sleep-ink-row{ display:flex; flex-wrap:wrap; gap:9px; }
+.sleep-ink-sw{ width:34px; height:34px; border-radius:50%; border:2.5px solid rgba(0,0,0,.08); cursor:pointer; position:relative; }
+.sleep-ink-sw.on{ border-color:#8f5fc9; box-shadow:0 0 0 2px rgba(143,95,201,.25); }
+.sleep-ink-sw.on::after{ content:"✓"; position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:800; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+
+/* 默契大挑战：上一下二 浅色卡片 */
+.tele-panel{ background:linear-gradient(170deg,#fffdf8,#fdf4fa); }
+.tele-cards{ display:grid !important; grid-template-columns:1fr 1fr; gap:12px; align-items:stretch; }
+.tele-card{ max-width:none !important; }
+.tele-card:first-child{ grid-column:1 / -1; }
+.tele-card:nth-child(1){ background:linear-gradient(160deg,#f7f1fd,#efe4fb); border-color:#dcc9f2; color:#5a4a75; }
+.tele-card:nth-child(2){ background:linear-gradient(160deg,#fdf1f5,#fbe7ee); border-color:#f2cede; color:#7a5a68; }
+.tele-card:nth-child(3){ background:linear-gradient(160deg,#eff7f1,#e4f2e9); border-color:#cfe5d6; color:#4f6a58; }
+.tele-card.sel{ border-color:#ff8fab !important; background:#fff0f5 !important; }
+
+/* 信箱：联系人切换 + 仿真信纸 */
+.mail-contact-row{ display:flex; gap:12px; padding:12px 20px 2px; overflow-x:auto; flex-shrink:0; }
+.mail-contact{ display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; font-size:10.5px; color:#7a6a95; position:relative; flex-shrink:0; }
+.mail-contact .mc-av{ width:42px; height:42px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:#efe3fb;
+  border:2.5px solid transparent; font-size:16px; font-weight:700; color:#8f5fc9; }
+.mail-contact.active .mc-av{ border-color:#8f5fc9; }
+.mail-contact .mc-av img{ width:100%; height:100%; object-fit:cover; }
+.mail-contact .mc-dot{ position:absolute; top:0; right:4px; width:8px; height:8px; border-radius:50%; background:#ff3b5c; display:none; }
+.mail-contact .mc-dot.show{ display:block; }
+.mail-letter-paper{ background:#fcf9f2 !important; background-image:repeating-linear-gradient(transparent, transparent 31px, rgba(150,120,80,.13) 31px, rgba(150,120,80,.13) 32px) !important;
+  border:1px solid #eadfc8; box-shadow:0 18px 44px rgba(90,70,40,.28), inset 0 0 60px rgba(220,200,160,.14); border-radius:6px !important; position:relative; }
+.mail-letter-paper::before{ content:""; position:absolute; top:12px; right:14px; width:32px; height:38px; border:1.5px dashed #d8b8c8; border-radius:3px; opacity:.75;
+  background:linear-gradient(150deg, rgba(240,220,235,.4), rgba(225,235,245,.4)); }
+.mail-detail-text{ font-family:"STKaiti","KaiTi","Songti SC",serif; font-size:15px; line-height:32px; color:#4a3f33; }
+.mail-write-textarea{ background:rgba(255,255,255,.55); border:1px solid #e6d9bd; font-family:"STKaiti","KaiTi","Songti SC",serif; font-size:15px; line-height:30px; color:#4a3f33; }
+
+/* 群聊扩展 */
+#grpMoreMenu{ left:auto; right:10px; }
+.grp-sticker-panel{ position:absolute; bottom:60px; left:0; right:0; height:220px; background:#fcf9f2; border-top:1px solid rgba(0,0,0,.06);
+  display:none; flex-direction:column; z-index:15; border-radius:20px 20px 0 0; box-shadow:0 -8px 24px rgba(0,0,0,.08); }
+.grp-sticker-panel.open{ display:flex; }
+.grp-sticker-body{ flex:1; overflow-y:auto; padding:10px 12px; display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); }
+.gcall-pill{ position:absolute; top:14px; right:14px; z-index:83; display:flex; align-items:center; gap:7px; background:#07c160; color:#fff;
+  border-radius:99px; padding:7px 13px; font-size:12.5px; font-variant-numeric:tabular-nums; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.3); }
+.gcall-pill.hidden{ display:none; }
+.grp-rp-status{ font-size:10.5px; opacity:.9; margin-top:4px; line-height:1.5; }
+
+/* 字体大小设置 */
+.font-size-preview{ background:#f6f1fc; border-radius:12px; padding:14px; text-align:center; color:#3b2d4f; line-height:1.6; }
+.font-size-val{ font-size:13px; color:#8f5fc9; font-weight:700; }
+.chat-font-block{ background:#fff; border-radius:14px; padding:13px 15px; box-shadow:0 2px 6px rgba(0,0,0,.03); display:flex; flex-direction:column; gap:10px; }
+
 </style>
 </head>
 
@@ -1183,6 +1302,14 @@
   </div>
   <div class="loader-text">正在绽放</div>
   <div class="progress-track"><div class="progress-bar"></div></div>
+</div>
+
+<!-- 开屏密码门 -->
+<div id="passwordGate" class="hidden">
+  <div class="pg-label">请输入密码</div>
+  <input type="password" class="pg-input" id="pgInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
+  <button class="pg-btn" id="pgBtn" aria-label="进入"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>
+  <div class="pg-error" id="pgError"></div>
 </div>
 
 <main id="app">
@@ -1391,7 +1518,8 @@
     <!-- 信箱 -->
     <div class="mail-overlay" id="mailOverlay">
       <div class="mail-panel">
-        <div class="mail-header"><div class="mail-title">信箱</div><button class="mail-close" id="mailCloseBtn">✕</button></div>
+        <div class="mail-header"><div class="mail-title" id="mailTitle">信箱</div><button class="mail-close" id="mailCloseBtn">✕</button></div>
+        <div class="mail-contact-row" id="mailContactRow"></div>
         <div class="mail-tabs">
           <div class="mail-tab active" data-tab="inbox">他的来信</div>
           <div class="mail-tab" data-tab="sent">我寄出的信</div>
@@ -1402,7 +1530,7 @@
       </div>
     </div>
     <div class="mail-detail-modal" id="mailDetailModal">
-      <div class="mail-detail-content">
+      <div class="mail-detail-content mail-letter-paper">
         <div class="dialog-title">信件详情</div>
         <div class="mail-detail-text" id="mailDetailText"></div>
         <div class="mail-detail-actions">
@@ -1413,7 +1541,7 @@
       </div>
     </div>
     <div class="mail-write-modal" id="mailWriteModal">
-      <div class="mail-write-content">
+      <div class="mail-write-content mail-letter-paper">
         <div class="dialog-title">写信</div>
         <textarea class="mail-write-textarea" id="mailWriteText" placeholder="写下你想说的话..."></textarea>
         <div class="mail-detail-actions">
@@ -1588,6 +1716,7 @@
 
           <div class="settings-section-title">外观与资料</div>
           <div class="narrow-entry" id="settingsBtnFont"><div class="narrow-entry-left"><span class="narrow-entry-label">更换字体</span></div><svg class="narrow-entry-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
+          <div class="narrow-entry" id="settingsBtnFontSize"><div class="narrow-entry-left"><span class="narrow-entry-label">字体大小</span></div><svg class="narrow-entry-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
           <div class="narrow-entry" id="settingsBtnBubble"><div class="narrow-entry-left"><span class="narrow-entry-label">气泡 CSS</span></div><svg class="narrow-entry-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
           <div class="narrow-entry" id="settingsBtnHomeBg"><div class="narrow-entry-left"><span class="narrow-entry-label">切换主页背景</span></div><svg class="narrow-entry-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
           <div class="narrow-entry" id="settingsBtnAppBg"><div class="narrow-entry-left"><span class="narrow-entry-label">切换软件图标背景</span></div><svg class="narrow-entry-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
@@ -1631,6 +1760,18 @@
               <input type="range" class="range-input" id="minProactiveRange" min="1" max="60" value="5">
               <input type="range" class="range-input" id="maxProactiveRange" min="10" max="120" value="30">
             </div>
+          </div>
+          <div class="settings-section-title">主动来信</div>
+          <div class="switch-row" style="flex-direction:column; align-items:flex-start; gap:10px;">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+              <span style="font-size:13px;">开启主动来信</span>
+              <label class="switch"><input type="checkbox" id="mailProactiveToggle" checked><span class="slider"></span></label>
+            </div>
+            <div style="font-size:11.5px;color:#8b7aa8;">每位联系人在下方时间区间内按秒平均随机主动寄信，寄出后重新抽取下一封的时间，各自独立循环。</div>
+            <div style="display:flex; justify-content:space-between; width:100%;"><span style="font-size:13px;">多久来信 · 最少（小时）</span><input type="number" id="mailMinHoursInput" value="1" min="1" style="width:60px; height:28px; border-radius:6px; border:1px solid #ddd; text-align:center; outline:none;"></div>
+            <div style="display:flex; justify-content:space-between; width:100%;"><span style="font-size:13px;">多久来信 · 最多（小时）</span><input type="number" id="mailMaxHoursInput" value="6" min="1" style="width:60px; height:28px; border-radius:6px; border:1px solid #ddd; text-align:center; outline:none;"></div>
+            <div style="display:flex; justify-content:space-between; width:100%;"><span style="font-size:13px;">字数限制 · 最少几张字卡</span><input type="number" id="mailMinCardsInput" value="1" min="1" style="width:60px; height:28px; border-radius:6px; border:1px solid #ddd; text-align:center; outline:none;"></div>
+            <div style="display:flex; justify-content:space-between; width:100%;"><span style="font-size:13px;">字数限制 · 最多几张字卡</span><input type="number" id="mailMaxCardsInput" value="3" min="1" style="width:60px; height:28px; border-radius:6px; border:1px solid #ddd; text-align:center; outline:none;"></div>
           </div>
           <button class="btn primary" id="saveReplySettingsBtn" style="margin-top:20px;">保存设置</button>
         </div>
@@ -1731,6 +1872,20 @@
         <div class="subpage-body">
           <div class="ap-desc">越往左越实，越往右越透明，每个组件单独调节。</div>
           <div id="opacityRows" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+      <div class="settings-subpage" id="settingsFontSizePage">
+        <div class="subpage-header"><button class="subpage-back" id="fontSizeBackBtn">＜</button><span class="subpage-title">字体大小</span><div style="width:34px;"></div></div>
+        <div class="subpage-body">
+          <div class="ap-desc">左拉变小，右拉变大。确定后全网站文字同步缩放（主页组件除外；聊天文字由「气泡 CSS」页的聊天字体大小单独控制）。</div>
+          <div class="switch-row" style="flex-direction:column;align-items:flex-start;gap:10px;">
+            <div style="display:flex;justify-content:space-between;width:100%;font-size:13px;color:#3b2d4f;"><span>网站字体大小</span><span class="font-size-val" id="sysFontVal">100%</span></div>
+            <input type="range" id="sysFontRange" min="80" max="140" value="100" style="width:100%;accent-color:#8f5fc9;">
+            <div class="range-labels" style="width:100%;"><span>小</span><span>大</span></div>
+          </div>
+          <div class="font-size-preview" id="sysFontPreview">预览：今天也辛苦了，记得抬头看看窗外。</div>
+          <button class="btn primary" id="sysFontConfirmBtn">确定</button>
+          <button class="btn ghost" id="sysFontResetBtn">恢复默认</button>
         </div>
       </div>
       <div class="settings-subpage" id="settingsBackupPage">
@@ -2006,12 +2161,12 @@
         <div class="sleep-names"><span id="sleepNameTa">TA</span><span id="sleepNameMe">我</span></div>
       </div>
       <div class="sleep-player" id="sleepPlayer">
-        <button id="spPrev">⏮</button>
-        <button id="spPlay">▶</button>
-        <button id="spNext">⏭</button>
+        <button id="spPrev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button id="spPlay" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="spNext" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
         <div class="sp-info"><div class="sp-title" id="spTitle">选择一个白噪音</div><div class="sp-sub" id="spSub">白噪音 · 未播放</div></div>
-        <button id="spMode">🔁</button>
-        <button id="spList">☰</button>
+        <button id="spMode" aria-label="循环模式"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+        <button id="spList" aria-label="播放列表"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></button>
       </div>
       <div class="sleep-side" id="sleepSide">
         <h4>一起睡觉 · 设置</h4>
@@ -2024,6 +2179,9 @@
         <textarea id="ssBgCss" placeholder=".sleep-bg-layer{ ... }"></textarea>
         <button class="ss-btn" id="ssApplyCss">应用背景代码</button>
         <button class="ss-btn" id="ssResetBg">恢复默认背景</button>
+        <h4>字体颜色</h4>
+        <div class="ss-desc">仅作用于一起睡觉页面：计时数字、双方名字、白噪音播放器文字与按键。选择后独立保存，下次进入不变。</div>
+        <div class="sleep-ink-row" id="sleepInkRow"></div>
         <button class="ss-btn" id="ssClose">收起</button>
       </div>
       <div class="sleep-list" id="sleepList">
@@ -2253,13 +2411,24 @@
   </div>
   <div class="grp-notice" id="grpNoticeBar"></div>
   <div class="grp-msgs" id="grpMessages"></div>
+  <div class="grp-sticker-panel" id="grpStickerPanel">
+    <div class="emoji-panel-tabs"><button class="emoji-tab active">表情库</button></div>
+    <div class="grp-sticker-body" id="grpStickerBody"></div>
+  </div>
   <div class="grp-emoji-bar" id="grpEmojiBar"></div>
   <div class="grp-input-bar">
+    <button class="chat-more-btn" id="grpMoreBtn">+</button>
     <button class="chat-more-btn" id="grpEmojiBtn">☺</button>
     <input type="text" class="chat-input" id="grpInput" placeholder="在群里说点什么..." autocomplete="off">
     <button class="chat-send" id="grpSendBtn">发送</button>
   </div>
+  <div class="chat-more-menu" id="grpMoreMenu">
+    <button class="chat-more-item" id="grpMenuMediaBtn">🖼 照片 / 视频</button>
+    <button class="chat-more-item" id="grpMenuStickerBtn">✨ 表情包</button>
+    <button class="chat-more-item" id="grpMenuRedPacketBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff3b5c"><path d="M20 6h-2V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM8 4h8v2H8V4zm10 16H6V8h12v12z"/></svg> 发红包</button>
+  </div>
 </div>
+<input type="file" id="grpMediaInput" accept="image/*,video/*" multiple hidden>
 <div class="full-overlay" id="grpSettingsOverlay">
   <div class="overlay-header"><div class="overlay-title">群聊设置</div><button class="overlay-close" id="grpSetClose">✕</button></div>
   <div class="overlay-content">
@@ -2277,6 +2446,7 @@
 <input type="file" id="grpBgInput" accept="image/*" hidden>
 <!-- ===== 群语音通话 ===== -->
 <div class="gcall-overlay" id="gcallOverlay">
+  <button class="call2-min" id="gcallMinBtn">⌄</button>
   <button class="gcall-add" id="gcallAddBtn">＋</button>
   <div class="gcall-title" id="gcallTitle">群语音通话</div>
   <div class="gcall-status" id="gcallStatus">正在呼叫…</div>
@@ -2285,6 +2455,7 @@
   <div class="gcall-controls" id="gcallControls"></div>
   <div class="gcall-invite-panel" id="gcallInvitePanel"><h5>重新邀请</h5><div id="gcallInviteList"></div><button class="btn ghost" id="gcallInviteClose" style="margin-top:8px;width:100%;">关闭</button></div>
 </div>
+<div class="gcall-pill hidden" id="gcallPill"><span class="call2-pill-dot"></span><span id="gcallPillTime">00:00</span></div>
 <!-- ===== 声音与触感设置页 ===== -->
 <div class="settings-subpage" id="settingsSoundPage">
   <div class="subpage-header"><button class="subpage-back" id="sndBackBtn">＜</button><span class="subpage-title">声音与触感</span><div style="width:34px;"></div></div>
@@ -2359,6 +2530,18 @@
     <div class="card-actions">
       <button class="card-action-btn" id="bubble2ApplyBtn">应用并保存</button>
       <button class="card-action-btn danger" id="bubble2ResetBtn">恢复默认</button>
+    </div>
+    <div class="chat-font-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:14px;font-weight:600;color:#3b2d4f;">聊天字体大小</div><div style="font-size:11px;color:#8b7aa8;margin-top:3px;">与设置里的系统字体分开运行，仅调整聊天页面文字</div></div>
+        <label class="switch"><input type="checkbox" id="chatFontToggle"><span class="slider"></span></label>
+      </div>
+      <div id="chatFontControls" style="display:none;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#3b2d4f;"><span>聊天字体</span><span class="font-size-val" id="chatFontVal">100%</span></div>
+        <input type="range" id="chatFontRange" min="70" max="160" value="100" style="width:100%;accent-color:#8f5fc9;">
+        <div class="range-labels" style="width:100%;"><span>小</span><span>大</span></div>
+        <div class="font-size-preview" id="chatFontPreview">预览：这是聊天文字的大小。</div>
+      </div>
     </div>
     <div class="settings-section-title">效果预览</div>
     <div class="bubble-preview" id="bubble2Preview">
@@ -2532,8 +2715,30 @@
     svg.insertBefore(g,anchor);
   });
   var loader=$("loader"), app=$("app"), MIN_LOAD=2600, startedAt=Date.now(), finished=false;
+  // ===== 开屏密码门：页面每次重新加载都需要输入密码；页面仍在后台存活时不会重复要求 =====
+  var appUnlocked=false;
+  function unlockApp(){
+    appUnlocked=true;
+    $("passwordGate").classList.add("hidden");
+    app.classList.add("ready");
+  }
+  function pgTry(){
+    var v=$("pgInput").value;
+    if(v==="violet"){ $("pgError").textContent=""; $("pgInput").value=""; unlockApp(); }
+    else{
+      $("pgError").textContent="密码不正确";
+      var inp=$("pgInput"); inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.value="";
+    }
+  }
+  $("pgBtn").addEventListener("click",pgTry);
+  $("pgInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); pgTry(); } });
   function hideLoader(){
-    if (finished) return; finished=true; loader.classList.add("done"); app.classList.add("ready");
+    if (finished) return; finished=true; loader.classList.add("done");
+    if(appUnlocked){ app.classList.add("ready"); }
+    else{
+      $("passwordGate").classList.remove("hidden");
+      setTimeout(function(){ try{ $("pgInput").focus(); }catch(e){} },450);
+    }
     setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); },700);
   }
   if (document.readyState==="complete") setTimeout(hideLoader, Math.max(0,MIN_LOAD-(Date.now()-startedAt)));
@@ -2555,10 +2760,18 @@
   var replySettings = {
     minPhrases: 1, maxPhrases: 3, maxWordsPerPhrase: 5,
     minReplySec: 1, maxReplyMin: 1,
-    proactiveEnabled: false, minProactive: 5, maxProactive: 30
+    proactiveEnabled: false, minProactive: 5, maxProactive: 30,
+    mailEnabled: true, mailMinHours: 1, mailMaxHours: 6, mailMinCards: 1, mailMaxCards: 3
   };
   try { var rawReply = __store.getItem(STORAGE_KEY_REPLY); if (rawReply) replySettings = Object.assign(replySettings, JSON.parse(rawReply)); } catch(e){}
   function saveReplySettings() { try { __store.setItem(STORAGE_KEY_REPLY, JSON.stringify(replySettings)); } catch(e){} }
+  // 回复时长：区间内按“秒”平均随机（每一秒被选中的概率相同），对每个联系人生效
+  function uniformReplyDelayMs(){
+    var minSec=Math.max(0,parseInt(replySettings.minReplySec)||1);
+    var maxSec=Math.max(minSec,(parseInt(replySettings.maxReplyMin)||1)*60);
+    var span=maxSec-minSec+1;
+    return (minSec+Math.floor(Math.random()*span))*1000;
+  }
 
   // ========== 字卡系统 ==========
   var SAMPLE_CARDS=[
@@ -2776,7 +2989,7 @@
     renderProfileCards(); applyChatBg();
     if(typeof renderFriendList==="function") renderFriendList();
     if(typeof renderSleepAvatars==="function"&&$("sleepOverlay").classList.contains("open")) renderSleepAvatars();
-    var titleEl=$("chatRoomTitle"); if(titleEl) titleEl.textContent=getFriendProfile(typeof currentFriendId!=="undefined"?currentFriendId:"fox").name;
+    var titleEl=$("chatRoomTitle"); if(titleEl){ if(typeof typingCounts!=="undefined"&&(typingCounts[typeof currentFriendId!=="undefined"?currentFriendId:"fox"]||0)>0){ updateChatHeaderTyping(); } else titleEl.textContent=getFriendProfile(typeof currentFriendId!=="undefined"?currentFriendId:"fox").name; }
     if(typeof chatView!=="undefined"&&chatView&&chatView.classList.contains("in-room")&&typeof renderMessages==="function") renderMessages();
   }
   function applyCustomFont(rawUrl,silent){
@@ -3082,6 +3295,11 @@
         $("maxProactiveRange").value = replySettings.maxProactive;
         $("minProactiveLabel").textContent = replySettings.minProactive;
         $("maxProactiveLabel").textContent = replySettings.maxProactive;
+        $("mailProactiveToggle").checked = replySettings.mailEnabled !== false;
+        $("mailMinHoursInput").value = replySettings.mailMinHours || 1;
+        $("mailMaxHoursInput").value = replySettings.mailMaxHours || 6;
+        $("mailMinCardsInput").value = replySettings.mailMinCards || 1;
+        $("mailMaxCardsInput").value = replySettings.mailMaxCards || 3;
       }
     });
   });
@@ -3104,10 +3322,16 @@
     replySettings.proactiveEnabled = $("proactiveToggle").checked;
     replySettings.minProactive = parseInt($("minProactiveRange").value) || 5;
     replySettings.maxProactive = parseInt($("maxProactiveRange").value) || 30;
+    replySettings.mailEnabled = $("mailProactiveToggle").checked;
+    replySettings.mailMinHours = Math.max(1, parseInt($("mailMinHoursInput").value) || 1);
+    replySettings.mailMaxHours = Math.max(replySettings.mailMinHours, parseInt($("mailMaxHoursInput").value) || 6);
+    replySettings.mailMinCards = Math.max(1, parseInt($("mailMinCardsInput").value) || 1);
+    replySettings.mailMaxCards = Math.max(replySettings.mailMinCards, parseInt($("mailMaxCardsInput").value) || 3);
     saveReplySettings();
     toast("回复设置已保存");
     $("settingsReplyPage").classList.remove("open");
     scheduleProactiveMessage();
+    if(typeof mailRescheduleAll==="function") mailRescheduleAll();
   });
 
   // ========== 字卡库 ==========
@@ -3593,31 +3817,67 @@
   }
   if(replySettings.proactiveEnabled) scheduleProactiveMessage();
 
-  // ========== 信箱模块 ==========
-  var mailData = { inbox:[], sent:[], replies:[] };
+  // ========== 信箱模块（每个联系人专属信箱，分开储存，互不干涉） ==========
+  var mailBoxes = {};
+  function mailBox(fid){ if(!mailBoxes[fid]) mailBoxes[fid]={inbox:[],sent:[],replies:[]}; var b=mailBoxes[fid]; if(!Array.isArray(b.inbox))b.inbox=[]; if(!Array.isArray(b.sent))b.sent=[]; if(!Array.isArray(b.replies))b.replies=[]; return b; }
   try{
     var rawMail = __store.getItem(STORAGE_KEY_MAIL);
-    if(rawMail){ var pm=JSON.parse(rawMail); if(pm&&typeof pm==="object") mailData=Object.assign(mailData,pm); }
+    if(rawMail){
+      var pm=JSON.parse(rawMail);
+      if(pm&&pm.boxes&&typeof pm.boxes==="object"){ mailBoxes=pm.boxes; }
+      else if(pm&&Array.isArray(pm.inbox)){ mailBoxes.fox={inbox:pm.inbox||[],sent:pm.sent||[],replies:pm.replies||[]}; }
+    }
   }catch(e){}
-  if(!Array.isArray(mailData.inbox)) mailData.inbox=[];
-  if(!Array.isArray(mailData.sent)) mailData.sent=[];
-  if(!Array.isArray(mailData.replies)) mailData.replies=[];
+  Object.keys(mailBoxes).forEach(function(fid){ var b=mailBox(fid); if(!Array.isArray(b.inbox))b.inbox=[]; if(!Array.isArray(b.sent))b.sent=[]; if(!Array.isArray(b.replies))b.replies=[]; });
 
-  function saveMail(){ try{ __store.setItem(STORAGE_KEY_MAIL, JSON.stringify(mailData)); }catch(e){ toast("存储空间不足"); } }
+  function saveMail(){ try{ __store.setItem(STORAGE_KEY_MAIL, JSON.stringify({boxes:mailBoxes})); }catch(e){ toast("存储空间不足"); } }
 
-  if(mailData.inbox.length===0 && !__store.getItem("violet_mail_seed")){
-    mailData.inbox = [
-      { id:"m"+Date.now()+"_a", title:"给今天的你", text:"今天醒来的时候，脑海里第一个想到的就是你。希望你今天也能被温柔以待。", time:new Date().toISOString(), read:false, fav:false, from:"dream" },
-      { id:"m"+Date.now()+"_b", title:"关于想你的那些小事", text:"下雨了，忽然很想给你写一封信。你那边冷不冷？有没有好好吃饭？", time:new Date().toISOString(), read:false, fav:false, from:"dream" }
+  if(mailBox("fox").inbox.length===0 && !__store.getItem("violet_mail_seed")){
+    mailBox("fox").inbox = [
+      { id:"m"+Date.now()+"_a", title:"给今天的你", text:"亲爱的我：\n\n今天醒来的时候，脑海里第一个想到的就是你。希望你今天也能被温柔以待。\n\n—— 一直陪着你的 狐狸先生", time:new Date().toISOString(), read:false, fav:false, from:"fox" },
+      { id:"m"+Date.now()+"_b", title:"关于想你的那些小事", text:"见字如面。\n\n下雨了，忽然很想给你写一封信。你那边冷不冷？有没有好好吃饭？\n\n—— 想你的 狐狸先生", time:new Date().toISOString(), read:false, fav:false, from:"fox" }
     ];
     saveMail();
     __store.setItem("violet_mail_seed","1");
   }
 
+  var currentMailFid = "fox";
   var currentMailTab = "inbox";
   var currentMailItem = null;
 
-  function openMail(){ $("mailOverlay").classList.add("open"); switchMailTab("inbox"); }
+  // 信纸排版：开头 + 字卡正文 + 落款 + 日期时间
+  function composeLetter(fid, cardTexts){
+    var meName=getMeProfile().name, taName=getFriendProfile(fid).name;
+    var greetings=["亲爱的"+meName+"：", meName+"，展信佳。", "见字如面。", "写给"+meName+"："];
+    var closings=["想你的","一直陪着你的","惦记你的","等你的"];
+    var t=getBeijingTimeParts();
+    var dateStr=t.year+"年"+t.month+"月"+t.day+"日 "+pad2(t.hour)+":"+pad2(t.minute);
+    var g=greetings[Math.floor(Math.random()*greetings.length)];
+    var c=closings[Math.floor(Math.random()*closings.length)];
+    return g+"\n\n"+cardTexts.join("\n\n")+"\n\n—— "+c+" "+taName+"\n"+dateStr;
+  }
+
+  function renderMailContacts(){
+    var row=$("mailContactRow"); if(!row) return; row.innerHTML="";
+    allContacts().forEach(function(c){
+      var b=mailBox(c.id);
+      var unread=b.inbox.some(function(m){return !m.read;})||b.replies.some(function(m){return !m.read;});
+      var div=document.createElement("div"); div.className="mail-contact"+(currentMailFid===c.id?" active":"");
+      div.innerHTML='<div class="mc-av">'+contactAvatarHtml(c.id)+'</div><span>'+escapeHtml(c.name)+'</span><div class="mc-dot'+(unread?" show":"")+'"></div>';
+      div.addEventListener("click",function(){
+        currentMailFid=c.id; currentMailItem=null;
+        $("mailTitle").textContent="信箱 · "+getFriendProfile(c.id).name;
+        renderMailContacts(); renderMailList();
+      });
+      row.appendChild(div);
+    });
+  }
+
+  function openMail(){
+    $("mailOverlay").classList.add("open");
+    $("mailTitle").textContent="信箱 · "+getFriendProfile(currentMailFid).name;
+    renderMailContacts(); switchMailTab("inbox");
+  }
   function closeMail(){ $("mailOverlay").classList.remove("open"); }
 
   function switchMailTab(tab){
@@ -3631,13 +3891,14 @@
   function renderMailList(){
     var list = $("mailList"); if(!list) return;
     list.innerHTML = "";
-    var arr = mailData[currentMailTab] || [];
+    var arr = mailBox(currentMailFid)[currentMailTab] || [];
     if(arr.length===0){ list.innerHTML = '<div class="card-empty">还没有信件</div>'; return; }
     arr.slice().reverse().forEach(function(item){
       var div = document.createElement("div");
       div.className = "mail-item";
-      var avatar = (item.from==="me") ? avatarInner(getMeProfile(),"我") : avatarInner(getDreamProfile(),"狐");
-      var previewText = item.text.length>40 ? item.text.slice(0,40)+"..." : item.text;
+      var avatar = (item.from==="me") ? avatarInner(getMeProfile(),"我") : avatarInner(getFriendProfile(currentMailFid),"友");
+      var plain=String(item.text||"").replace(/\n+/g," ");
+      var previewText = plain.length>40 ? plain.slice(0,40)+"..." : plain;
       var titleHtml = item.title ? "<b>"+escapeHtml(item.title)+"</b> " : "";
       div.innerHTML = '<div class="mail-avatar">'+avatar+'</div>'
         + '<div class="mail-content-box"><div class="mail-snippet">'+titleHtml+escapeHtml(previewText)+'</div>'
@@ -3653,13 +3914,13 @@
     $("mailDetailText").textContent = header + item.text;
     $("mailFavBtn").textContent = item.fav ? "取消收藏" : "收藏";
     $("mailDetailModal").classList.add("open");
-    if(!item.read){ item.read = true; saveMail(); renderMailList(); }
+    if(!item.read){ item.read = true; saveMail(); renderMailList(); renderMailContacts(); }
   }
 
   function openMailWrite(replyTo){
     $("mailWriteModal").classList.add("open");
     $("mailWriteText").value = "";
-    $("mailWriteText").placeholder = replyTo ? "回复："+(replyTo.title||replyTo.text.slice(0,15)) : "写下你想说的话...";
+    $("mailWriteText").placeholder = replyTo ? "回复："+(replyTo.title||String(replyTo.text).slice(0,15)) : "写下你想说的话...";
     $("mailWriteText").focus();
   }
 
@@ -3675,20 +3936,27 @@
   $("mailWriteSend").addEventListener("click", function(){
     var text = $("mailWriteText").value.trim();
     if(!text){ toast("写点内容吧"); return; }
+    var fid = currentMailFid;
     var item = { id:"m"+Date.now()+"_"+Math.random().toString(36).slice(2,6), title:"", text:text, time:new Date().toISOString(), read:true, fav:false, from:"me" };
-    mailData.sent.push(item);
+    mailBox(fid).sent.push(item);
     saveMail();
     $("mailWriteModal").classList.remove("open");
     $("mailWriteText").value = "";
     toast("已寄出");
-    if(currentMailTab==="sent") renderMailList();
+    if(currentMailFid===fid && currentMailTab==="sent") renderMailList();
+    // 只有当前信箱所属的联系人会回信
     setTimeout(function(){
-      var replyCard = CardLibrary.pick(Date.now().toString()+"mailreply",0);
-      var replyText = replyCard ? replyCard.text : "我收到你的信了，看完的时候心里暖暖的。";
-      mailData.replies.push({ id:"m"+Date.now()+"_r", title:"回复你的信", text:replyText, time:new Date().toISOString(), read:false, fav:false, from:"dream" });
+      var n=Math.max(1,parseInt(replySettings.mailMinCards)||1);
+      var m=Math.max(n,parseInt(replySettings.mailMaxCards)||3);
+      var cnt=n+Math.floor(Math.random()*(m-n+1));
+      var texts=[];
+      for(var i=0;i<cnt;i++){ var c=pickRandomCard(fid); if(c&&c.text) texts.push(c.text); }
+      if(!texts.length) texts=["我收到你的信了，看完的时候心里暖暖的。"];
+      var replyText = composeLetter(fid, texts);
+      mailBox(fid).replies.push({ id:"m"+Date.now()+"_r", title:"回复你的信", text:replyText, time:new Date().toISOString(), read:false, fav:false, from:fid });
       saveMail();
-      sendLocalNotification(getDreamProfile().name+" 给你回信了", replyText);
-      if($("mailOverlay").classList.contains("open") && currentMailTab==="replies") renderMailList();
+      sendLocalNotification(getFriendProfile(fid).name+" 给你回信了", texts[0]);
+      if($("mailOverlay").classList.contains("open") && currentMailFid===fid){ if(currentMailTab==="replies") renderMailList(); renderMailContacts(); }
     }, 2000 + Math.random()*3000);
   });
 
@@ -3707,15 +3975,54 @@
     setTimeout(function(){ openMailWrite(target); }, 200);
   });
 
-  setInterval(function(){
-    if(Math.random() > 0.15) return;
-    var card = CardLibrary.pick(Date.now().toString()+"mail_in",0);
-    var text = card ? card.text : "突然想到你，就写下这几句。";
-    mailData.inbox.push({ id:"m"+Date.now()+"_in", title:"写给你", text:text, time:new Date().toISOString(), read:false, fav:false, from:"dream" });
+  // ---- 主动来信：每位联系人独立循环，区间内按秒平均随机 ----
+  var MAIL_SCHED_KEY="violet_mail_sched_v1";
+  var mailSched={}, mailTimers={};
+  try{ var rawMs=__store.getItem(MAIL_SCHED_KEY); if(rawMs) mailSched=JSON.parse(rawMs)||{}; }catch(e){}
+  function saveMailSched(){ try{ __store.setItem(MAIL_SCHED_KEY,JSON.stringify(mailSched)); }catch(e){} }
+  function mailRandDelayMs(){
+    var minH=Math.max(1,parseInt(replySettings.mailMinHours)||1);
+    var maxH=Math.max(minH,parseInt(replySettings.mailMaxHours)||6);
+    var minSec=minH*3600, spanSec=(maxH-minH)*3600+1;
+    return (minSec+Math.floor(Math.random()*spanSec))*1000;
+  }
+  function mailComposeIncoming(fid){
+    var n=Math.max(1,parseInt(replySettings.mailMinCards)||1);
+    var m=Math.max(n,parseInt(replySettings.mailMaxCards)||3);
+    var cnt=n+Math.floor(Math.random()*(m-n+1));
+    var pool=(typeof zkCardsFor==="function")?zkCardsFor(fid):CardLibrary.getList();
+    var texts=[],seen={};
+    for(var i=0;i<cnt*3&&texts.length<cnt;i++){
+      var c=pool[Math.floor(Math.random()*pool.length)];
+      if(c&&c.text&&!seen[c.text]){ seen[c.text]=true; texts.push(c.text); }
+    }
+    if(!texts.length) texts=["突然想到你，就写下这几句。"];
+    var text=composeLetter(fid,texts);
+    mailBox(fid).inbox.push({ id:"m"+Date.now()+"_in"+Math.random().toString(36).slice(2,5), title:"来自"+getFriendProfile(fid).name+"的信", text:text, time:new Date().toISOString(), read:false, fav:false, from:fid });
     saveMail();
-    sendLocalNotification(getDreamProfile().name+" 寄来了一封信", text);
-    if($("mailOverlay").classList.contains("open") && currentMailTab==="inbox") renderMailList();
-  }, 180000);
+    sendLocalNotification(getFriendProfile(fid).name+" 寄来了一封信", texts[0]);
+    if($("mailOverlay").classList.contains("open") && currentMailFid===fid){ if(currentMailTab==="inbox") renderMailList(); renderMailContacts(); }
+  }
+  function mailScheduleFor(fid){
+    if(mailTimers[fid]){ clearTimeout(mailTimers[fid]); mailTimers[fid]=null; }
+    if(replySettings.mailEnabled===false) return;
+    var now=Date.now();
+    if(!mailSched[fid]){ mailSched[fid]=now+mailRandDelayMs(); saveMailSched(); }
+    var wait=Math.max(2000, mailSched[fid]-now);
+    mailTimers[fid]=setTimeout(function(){
+      mailTimers[fid]=null;
+      if(replySettings.mailEnabled===false) return;
+      if(fid!=="fox" && !(appearanceData.contacts||[]).some(function(c){ return c.id===fid; })) return;
+      mailComposeIncoming(fid);
+      mailSched[fid]=Date.now()+mailRandDelayMs(); saveMailSched();
+      mailScheduleFor(fid);
+    }, wait);
+  }
+  function mailRescheduleAll(){
+    Object.keys(mailTimers).forEach(function(fid){ if(mailTimers[fid]){ clearTimeout(mailTimers[fid]); mailTimers[fid]=null; } });
+    if(replySettings.mailEnabled===false) return;
+    allContacts().forEach(function(c){ mailScheduleFor(c.id); });
+  }
 
   // ========== 经期模块 ==========
   var periodData = { records:{}, duration:5, lastStartDate:"" };
@@ -3920,7 +4227,7 @@
     if(selected.indexOf("chat")!==-1){ try{ data.data.chat = JSON.parse(__store.getItem(STORAGE_KEY_CHAT)||"null"); }catch(e){} }
     if(selected.indexOf("appearance")!==-1){ try{ data.data.appearance = JSON.parse(__store.getItem(STORAGE_KEY_APPEARANCE)||"null"); }catch(e){} }
     if(selected.indexOf("period")!==-1){ data.data.period = periodData; }
-    if(selected.indexOf("mail")!==-1){ data.data.mail = mailData; }
+    if(selected.indexOf("mail")!==-1){ data.data.mail = {boxes:mailBoxes}; }
     if(selected.indexOf("widget")!==-1){ try{ data.data.widget = JSON.parse(__store.getItem(STORAGE_KEY_WIDGET)||"null"); }catch(e){} }
     if(selected.indexOf("record")!==-1){ try{ data.data.record = JSON.parse(__store.getItem(STORAGE_KEY_RECORD)||"null"); }catch(e){} }
     if(selected.indexOf("moments")!==-1){ data.data.moments = momentsData; }
@@ -3964,7 +4271,8 @@
         if(d.chat && d.chat.fox){ try{ __store.setItem(STORAGE_KEY_CHAT, JSON.stringify(d.chat)); }catch(err){} }
         if(d.appearance){ try{ __store.setItem(STORAGE_KEY_APPEARANCE, JSON.stringify(d.appearance)); }catch(err){} }
         if(d.period && d.period.records){ periodData = Object.assign(periodData, d.period); savePeriod(); }
-        if(d.mail && d.mail.inbox){ mailData = Object.assign(mailData, d.mail); saveMail(); }
+        if(d.mail && d.mail.boxes){ mailBoxes = d.mail.boxes; saveMail(); }
+        else if(d.mail && d.mail.inbox){ mailBoxes.fox = {inbox:d.mail.inbox||[],sent:d.mail.sent||[],replies:d.mail.replies||[]}; saveMail(); }
         if(d.widget){ try{ __store.setItem(STORAGE_KEY_WIDGET, JSON.stringify(d.widget)); }catch(err){} }
         if(d.record){ try{ __store.setItem(STORAGE_KEY_RECORD, JSON.stringify(d.record)); }catch(err){} }
         if(d.moments && Array.isArray(d.moments)){ try{ __store.setItem(STORAGE_KEY_MOMENTS, JSON.stringify(d.moments)); }catch(err){} }
@@ -4268,14 +4576,19 @@
   }
 
   setInterval(function(){
-    if (currentCallState === "idle" && !document.hidden && Math.random() < 0.05) {
+    if (currentCallState === "idle" && !document.hidden && Math.random() < 0.15) {
       callFid="fox"; callSetProfile(callFid); callShowScreen();
       callWindow.classList.add("ringing");
       $("callStatus").textContent="邀请你语音通话…"; $("callTimer").classList.add("hidden");
       currentCallState="incoming";
       var c=$("callControls"); c.innerHTML="";
       c.appendChild(callCtl("call2-red","✕","拒绝",function(){
-        callClearPending(); callHideAll(); currentCallState="idle"; addCallMessage("已拒绝通话",0);
+        callClearPending(); callHideAll(); currentCallState="idle";
+        // 我挂断对方来电：由对方那边发来「对方已拒接」
+        var rf=callFid||"fox";
+        if(!chatData[rf]) chatData[rf]=[];
+        chatData[rf].push({from:"them",type:"call",text:"对方已拒接",duration:0,time:new Date().toISOString()});
+        saveChat(); if(chatView.classList.contains("in-room")&&currentFriendId===rf) renderMessages(); renderFriendList();
       }));
       c.appendChild(callCtl("call2-green","📞","接听",function(){
         callClearPending(); callEnterActive();
@@ -4369,7 +4682,7 @@
     if (!chatData.fox) chatData.fox = [];
     chatData.fox.push({ from: "me", type: "survey", surveyData: { question: question, options: options, answer: "" }, time: new Date().toISOString() });
     saveChat(); renderMessages(); renderFriendList(); toast("问卷已发送"); surveyPanel.classList.remove("open");
-    var delay = (replySettings.minReplySec * 1000) + Math.random() * (replySettings.maxReplyMin * 60 * 1000 - replySettings.minReplySec * 1000);
+    var delay = uniformReplyDelayMs();
     setTimeout(function(){
       var randomAnswer = options[Math.floor(Math.random() * options.length)];
       for (var i = chatData.fox.length - 1; i >= 0; i--) {
@@ -4709,15 +5022,21 @@
       var side='<div class="msg-side"><div class="msg-avatar">'+avatar+'</div><div class="msg-side-time">'+formatMsgTimeFull(m.time)+'</div></div>';
       var qh=quoteHtml(m.quote);
       if (m.type === "survey") {
-        var surveyHtml = '<div class="msg-survey"><div class="msg-survey-title">'+escapeHtml(m.surveyData.question)+'</div>';
-        if (m.surveyData.answer) { surveyHtml += '<div style="font-size:12px; color:#8f5fc9;">对方已作答：'+escapeHtml(m.surveyData.answer)+'</div>'; }
-        else { m.surveyData.options.forEach(function(opt){ surveyHtml += '<button class="msg-survey-opt" data-opt="'+escapeHtml(opt)+'">'+escapeHtml(opt)+'</button>'; }); }
-        surveyHtml += '</div>'; row.innerHTML = side + '<div class="msg-survey">' + qh + surveyHtml + '</div>';
-        if (!m.surveyData.answer && m.from === "them") {
-          row.querySelectorAll(".msg-survey-opt").forEach(function(btn){
-            btn.addEventListener("click", function(){ var ans = this.getAttribute("data-opt"); m.surveyData.answer = ans; saveChat(); renderMessages(); toast("已提交答案"); });
-          });
-        }
+        var sd=m.surveyData, answered=!!sd.answer;
+        var sv=document.createElement("div"); sv.className="msg-survey";
+        sv.innerHTML=qh+'<div class="msg-survey-title">'+escapeHtml(sd.question)+'</div>';
+        sd.options.forEach(function(opt){
+          var b=document.createElement("button"); b.type="button";
+          var isSel=answered&&sd.answer===opt;
+          b.className="msg-survey-opt"+(isSel?" selected":"")+((answered||m.from==="me")?" disabled":"");
+          b.innerHTML='<span>'+escapeHtml(opt)+'</span>'+(isSel?'<span class="sv-check">✓</span>':'');
+          if(!answered && m.from==="them"){
+            b.addEventListener("click",function(){ sd.answer=opt; saveChat(); renderMessages(); toast("已提交答案"); });
+          }
+          sv.appendChild(b);
+        });
+        if(answered){ var svst=document.createElement("div"); svst.className="msg-survey-status"; svst.textContent=m.from==="me"?"对方已作答":"我已作答"; sv.appendChild(svst); }
+        row.innerHTML=side; row.appendChild(sv);
       } else if (m.type === "redpacket") {
         var status = m.claimed ? "已领取" : "领取红包"; var bg = m.claimed ? "#ffcccc" : "#ff3b5c";
         row.innerHTML = side + '<div class="red-packet-bubble" style="background:' + bg + '; cursor:pointer;"><div class="red-packet-title">恭喜发财，大吉大利</div><div class="red-packet-amount">¥' + m.amount + '</div><div class="red-packet-status">' + status + '</div></div>';
@@ -4789,7 +5108,7 @@
     scrollChatToBottom();
   }
   function scrollChatToBottom(){ requestAnimationFrame(function(){ chatMessages.scrollTop=chatMessages.scrollHeight; }); }
-  function openChatRoom(friendId){ currentFriendId=friendId; chatRoomTitle.textContent=getFriendProfile(friendId).name; applyChatBg(); renderMessages(); chatView.classList.add("in-room"); tabBar.style.display="none"; markChatRead(); setTimeout(scrollChatToBottom,300); }
+  function openChatRoom(friendId){ currentFriendId=friendId; updateChatHeaderTyping(); applyChatBg(); renderMessages(); chatView.classList.add("in-room"); tabBar.style.display="none"; markChatRead(); setTimeout(scrollChatToBottom,300); }
   function closeChatRoom(){ chatView.classList.remove("in-room"); tabBar.style.display=""; }
 
   function sendMessage(){
@@ -4889,8 +5208,14 @@
     return bubbles;
   }
   var typingCounts={};
-  function incTyping(fid){ typingCounts[fid]=(typingCounts[fid]||0)+1; if(chatView.classList.contains("in-room")&&currentFriendId===fid) renderMessages(); renderFriendList(); }
-  function decTyping(fid){ typingCounts[fid]=Math.max(0,(typingCounts[fid]||0)-1); if(chatView.classList.contains("in-room")&&currentFriendId===fid) renderMessages(); renderFriendList(); }
+  function updateChatHeaderTyping(){
+    var el=$("chatRoomTitle"); if(!el) return;
+    var typing=(typingCounts[currentFriendId]||0)>0;
+    el.textContent=typing?"正在输入中…":getFriendProfile(currentFriendId).name;
+    el.classList.toggle("typing",typing);
+  }
+  function incTyping(fid){ typingCounts[fid]=(typingCounts[fid]||0)+1; if(chatView.classList.contains("in-room")&&currentFriendId===fid){ renderMessages(); updateChatHeaderTyping(); } renderFriendList(); }
+  function decTyping(fid){ typingCounts[fid]=Math.max(0,(typingCounts[fid]||0)-1); if(chatView.classList.contains("in-room")&&currentFriendId===fid){ renderMessages(); updateChatHeaderTyping(); } renderFriendList(); }
   function pushThemMessage(fid,text,quote){
     if(!chatData[fid]) chatData[fid]=[];
     var viewing=chatView.classList.contains("in-room")&&currentFriendId===fid;
@@ -5007,6 +5332,7 @@
       saveChat();
     }
     saveAppearance(); refreshFriends(); renderContactCards(); renderFriendList(); refreshChatProfile();
+    try{ mailRescheduleAll(); }catch(e){}
     $("settingsContactPage").classList.remove("open"); toast("联系人已保存");
   });
   $("btnContactDelete").addEventListener("click",function(){
@@ -5443,7 +5769,7 @@
   var SLEEP_KEY="violet_sleep_v1", SLEEP_CFG_KEY="violet_sleep_cfg_v1";
   var sleepSess=null;
   try{ var rawSl=__store.getItem(SLEEP_KEY); if(rawSl) sleepSess=JSON.parse(rawSl); }catch(e){}
-  var sleepCfg={opacity:80,css:""};
+  var sleepCfg={opacity:80,css:"",textColor:"#2f2a33"};
   try{ var rawSlc=__store.getItem(SLEEP_CFG_KEY); if(rawSlc) sleepCfg=Object.assign(sleepCfg,JSON.parse(rawSlc)); }catch(e){}
   function saveSleepSess(){ try{ if(sleepSess) __store.setItem(SLEEP_KEY,JSON.stringify(sleepSess)); else __store.removeItem(SLEEP_KEY); }catch(e){} }
   function saveSleepCfg(){ try{ __store.setItem(SLEEP_CFG_KEY,JSON.stringify(sleepCfg)); }catch(e){} }
@@ -5550,8 +5876,8 @@
     var list=sleepListAll(); var item=list[sleepIdx];
     $("spTitle").textContent=item?item.name:"选择一个白噪音";
     $("spSub").textContent=(item?(item.user?"我的音乐":"白噪音"):"")+(sleepPlaying?" · 播放中":" · 未播放");
-    $("spPlay").textContent=sleepPlaying?"⏸":"▶";
-    $("spMode").textContent=sleepMode===0?"🔁":sleepMode===1?"🔀":"🔂";
+    $("spPlay").innerHTML=sleepPlaying?'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    $("spMode").innerHTML=sleepMode===0?'<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>':sleepMode===1?'<svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>';
     $("slCount").textContent=String(list.length);
     $("sleepPlayer").style.opacity=String((sleepCfg.opacity||80)/100);
   }
@@ -5621,10 +5947,22 @@
     $("sleepTimer").textContent=pad2(Math.floor(sec/3600))+":"+pad2(Math.floor(sec%3600/60))+":"+pad2(sec%60);
   }
   function sleepOpen(){
-    renderSleepAvatars(); sleepApplyBg(); sleepUpdateUI(); renderSleepList();
+    renderSleepAvatars(); sleepApplyBg(); sleepApplyInk(); renderSleepInkRow(); sleepUpdateUI(); renderSleepList();
     $("sleepOverlay").classList.add("open");
     if(sleepTickTimer) clearInterval(sleepTickTimer);
-    sleepTickTimer=setInterval(sleepTick,1000); sleepTick();
+    sleepTickTimer=setInterval(sleepTick,500); sleepTick();
+  }
+  // 一起睡觉页面专属字体颜色（独立储存）
+  var SLEEP_INKS=[{name:"黑",c:"#2f2a33"},{name:"白",c:"#ffffff"},{name:"雾霾蓝",c:"#7a8ba3"},{name:"灰粉",c:"#b78a96"},{name:"燕麦",c:"#a89f91"},{name:"鼠尾草绿",c:"#8fa396"},{name:"薰衣草灰",c:"#9a8fb0"}];
+  function sleepApplyInk(){ $("sleepOverlay").style.setProperty("--sleep-ink", sleepCfg.textColor||"#2f2a33"); }
+  function renderSleepInkRow(){
+    var row=$("sleepInkRow"); if(!row) return; row.innerHTML="";
+    SLEEP_INKS.forEach(function(k){
+      var b=document.createElement("button"); b.type="button"; b.className="sleep-ink-sw"+((sleepCfg.textColor||"#2f2a33")===k.c?" on":"");
+      b.style.background=k.c; b.title=k.name;
+      b.addEventListener("click",function(){ sleepCfg.textColor=k.c; saveSleepCfg(); sleepApplyInk(); renderSleepInkRow(); toast("字体颜色已切换为「"+k.name+"」"); });
+      row.appendChild(b);
+    });
   }
   function renderSleepPick(){
     var row=$("sleepContactRow"); row.innerHTML="";
@@ -5906,12 +6244,18 @@
       var drop=20+Math.floor(Math.random()*61);
       petState[s]=Math.max(0,(petState[s]||0)-drop);
       changed=true;
-      if(Math.random()<0.25){
-        var acts=[["喂食","hunger"],["玩耍","mood"],["检查","health"]];
-        var a=acts[Math.floor(Math.random()*acts.length)];
-        petState[a[1]]=Math.min(100,(petState[a[1]]||0)+30);
-        pushThemRaw("fox",{text:"对方正在照看宠物：给"+(petState.name||"宠物")+a[0]+"啦～"});
-      }
+      // 每位联系人都有 15% 概率主动照顾宠物，喂食/玩耍/检查三选一（概率相同），并留下记录
+      allContacts().forEach(function(c){
+        if(Math.random()<0.15){
+          var acts=[["喂食","hunger"],["玩耍","mood"],["检查","health"]];
+          var a=acts[Math.floor(Math.random()*acts.length)];
+          petState[a[1]]=Math.min(100,(petState[a[1]]||0)+30);
+          if(!Array.isArray(petState.careLog)) petState.careLog=[];
+          petState.careLog.unshift({fid:c.id,action:a[0],time:new Date().toISOString()});
+          if(petState.careLog.length>60) petState.careLog.pop();
+          pushThemRaw(c.id,{text:"我刚刚去照看了"+(petState.name||"宠物")+"：给它"+a[0]+"啦～"});
+        }
+      });
       if(petState.health<=0){ petState.dead=true; break; }
     }
     if(changed) savePet();
@@ -5949,15 +6293,28 @@
       '<button class="pet-act" id="petFeedBtn"><span class="pa-icon">🍖</span>喂食</button>'+
       '<button class="pet-act" id="petPlayBtn"><span class="pa-icon">🎾</span>玩耍</button>'+
       '<button class="pet-act" id="petCheckBtn"><span class="pa-icon">🩺</span>检查</button></div>'+
-      '<div class="ap-desc" style="text-align:center;margin-top:4px;">每 4 小时会随机消耗一项状态；TA也有 25% 概率偷偷来照顾宠物</div>';
-    function boost(stat,msg){
+      '<div class="ap-desc" style="text-align:center;margin-top:4px;">每 4 小时会随机消耗一项状态；每位联系人都有 15% 概率主动照顾宠物（喂食 / 玩耍 / 检查机会均等）</div>'+
+      '<div class="settings-section-title" style="margin-top:8px;">照顾记录</div>'+petCareLogHtml();
+    function petCareLogHtml(){
+      var logs=(petState.careLog||[]).slice(0,20);
+      if(!logs.length) return '<div class="card-empty">还没有照顾记录</div>';
+      return logs.map(function(l){
+        var who=l.fid==="me"?"我":getFriendProfile(l.fid).name;
+        return '<div class="aff-log-item"><span>'+escapeHtml(who)+' · '+escapeHtml(l.action)+'</span><span style="color:#a08a6c;">'+formatMsgTime(l.time)+'</span></div>';
+      }).join("");
+    }
+    function boost(stat,msg,act){
       petApplyDecay();
       if(petState.dead){ renderPet(); return; }
-      petState[stat]=Math.min(100,(petState[stat]||0)+30); savePet(); renderPet(); toast(msg);
+      petState[stat]=Math.min(100,(petState[stat]||0)+30);
+      if(!Array.isArray(petState.careLog)) petState.careLog=[];
+      petState.careLog.unshift({fid:"me",action:act,time:new Date().toISOString()});
+      if(petState.careLog.length>60) petState.careLog.pop();
+      savePet(); renderPet(); toast(msg);
     }
-    $("petFeedBtn").addEventListener("click",function(){ boost("hunger","喂食成功，饱腹 +30"); });
-    $("petPlayBtn").addEventListener("click",function(){ boost("mood","玩耍开心，心情 +30"); });
-    $("petCheckBtn").addEventListener("click",function(){ boost("health","检查完毕，健康 +30"); });
+    $("petFeedBtn").addEventListener("click",function(){ boost("hunger","喂食成功，饱腹 +30","喂食"); });
+    $("petPlayBtn").addEventListener("click",function(){ boost("mood","玩耍开心，心情 +30","玩耍"); });
+    $("petCheckBtn").addEventListener("click",function(){ boost("health","检查完毕，健康 +30","检查"); });
   }
   $("petCloseBtn").addEventListener("click",function(){ $("petOverlay").classList.remove("open"); });
   setInterval(function(){ petApplyDecay(); if($("petOverlay").classList.contains("open")) renderPet(); },60000);
@@ -6553,20 +6910,13 @@ deliverBubbleChain=function(fid,bubbles,idx){
 };
 queueReply=function(fid){
   var bubbles=buildReplyBubblesFor(fid); if(!bubbles.length) bubbles=["嗯嗯，我收到啦。"];
-  var minMs=Math.max(0,(parseInt(replySettings.minReplySec)||1)*1000);
-  var maxMs=Math.max(minMs,(parseInt(replySettings.maxReplyMin)||1)*60000);
-  var delay=minMs+Math.random()*(maxMs-minMs);
+  var delay=uniformReplyDelayMs();
   var msgs=chatData[fid]||[],lastMine=null;
   for(var i=msgs.length-1;i>=0;i--){ if(msgs[i].from==="me"){ lastMine=msgs[i]; break; } }
   if(lastMine&&Math.random()<0.3&&typeof bubbles[0]==="string"){ var q=makeQuote(lastMine); if(q) bubbles[0]={text:bubbles[0],quote:q}; }
-  var typingOn=false,tt=null;
-  if(Math.random()<0.85){
-    var tStart=Math.min(Math.max(250,delay*(0.15+Math.random()*0.5)),Math.max(250,delay-80));
-    tt=setTimeout(function(){ typingOn=true; incTyping(fid); },tStart);
-  }
+  // 我方发送后立即进入「正在输入中」，直到系统回复送达（所有联系人统一）
+  incTyping(fid);
   setTimeout(function(){
-    if(tt) clearTimeout(tt);
-    if(!typingOn){ typingOn=true; incTyping(fid); }
     deliverBubbleChain(fid,bubbles,0);
   },delay);
 };
@@ -7244,7 +7594,8 @@ renderFriendList=function(){
       if(last.type==="system") preview=last.text;
       else{
         var who=last.from==="me"?"我":getFriendProfile(last.from).name;
-        preview=who+"："+(last.type==="emoji"?last.text:last.type==="sticker"?"[表情]":last.text);
+        var body=last.type==="emoji"?last.text:last.type==="sticker"?"[表情]":last.type==="redpacket"?"[红包]":last.type==="photos"?"[图片]":last.type==="video"?"[视频]":(last.text||"");
+        preview=who+"："+body;
       }
     }else preview="群聊已创建，说点什么吧";
     var div=document.createElement("div"); div.className="friend-item";
@@ -7297,15 +7648,67 @@ function grpRenderMessages(){
     var p=mine?getMeProfile():getFriendProfile(m.from);
     var row=document.createElement("div"); row.className="msg-row "+(mine?"me":"them");
     var side='<div class="msg-side"><div class="msg-avatar">'+avatarInner(p,mine?"我":"友")+'</div><div class="msg-side-time">'+formatMsgTimeFull(m.time)+'</div></div>';
-    var body;
-    if(m.type==="emoji") body='<div class="bubble" style="background:transparent;box-shadow:none;font-size:30px;padding:0;">'+m.text+'</div>';
-    else if(m.type==="sticker") body='<div class="bubble" style="background:transparent;box-shadow:none;padding:0;"><img src="'+m.text+'" style="max-width:110px;max-height:110px;border-radius:8px;display:block;"></div>';
-    else body='<div class="bubble">'+escapeHtml(m.text)+'</div>';
-    if(!mine){ row.innerHTML=side+'<div style="max-width:70%;"><div class="grp-sender">'+escapeHtml(p.name)+'</div>'+body+'</div>'; }
-    else row.innerHTML=side+body;
+    row.innerHTML=side;
+    var holder=document.createElement("div"); holder.style.maxWidth="70%"; holder.style.minWidth="0";
+    if(!mine){ var sn=document.createElement("div"); sn.className="grp-sender"; sn.textContent=p.name; holder.appendChild(sn); }
+    if(m.type==="emoji"){
+      var eb=document.createElement("div"); eb.className="bubble"; eb.style.cssText="background:transparent;box-shadow:none;font-size:30px;padding:0;"; eb.textContent=m.text; holder.appendChild(eb);
+    }else if(m.type==="sticker"){
+      var sb=document.createElement("div"); sb.className="bubble"; sb.style.cssText="background:transparent;box-shadow:none;padding:0;";
+      var simg=document.createElement("img"); simg.src=m.text; simg.style.cssText="max-width:110px;max-height:110px;border-radius:8px;display:block;"; sb.appendChild(simg); holder.appendChild(sb);
+    }else if(m.type==="photos"){
+      var ids=m.mediaIds||[];
+      var car=document.createElement("div"); car.className="photo-carousel";
+      var track=document.createElement("div"); track.className="pc-track";
+      ids.forEach(function(id){ var img=document.createElement("img"); img.alt="图片"; getChatMediaUrl(id).then(function(u){ if(u) img.src=u; }); img.addEventListener("click",function(){ openMediaViewer("image",img.src); }); track.appendChild(img); });
+      car.appendChild(track);
+      if(ids.length>1){
+        var cnt=document.createElement("div"); cnt.className="pc-count"; cnt.textContent="1/"+ids.length; car.appendChild(cnt);
+        track.addEventListener("scroll",function(){ var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); cnt.textContent=(Math.min(ids.length,i+1))+"/"+ids.length; },{passive:true});
+      }
+      holder.appendChild(car);
+    }else if(m.type==="video"){
+      var vid=document.createElement("video"); vid.className="chat-video"; vid.controls=true; vid.preload="metadata"; vid.setAttribute("playsinline","");
+      getChatMediaUrl(m.mediaId).then(function(u){ if(u) vid.src=u; });
+      holder.appendChild(vid);
+    }else if(m.type==="redpacket"){
+      var rp=document.createElement("div"); rp.className="red-packet-bubble";
+      var claimedBy=m.claimedBy||[];
+      var iClaimed=claimedBy.indexOf("me")>-1;
+      if(mine){
+        rp.style.background="#ff3b5c";
+        var names=claimedBy.filter(function(x){return x!=="me";}).map(function(x){ return getFriendProfile(x).name; });
+        rp.innerHTML='<div class="red-packet-title">恭喜发财，大吉大利</div><div class="red-packet-amount">¥'+escapeHtml(String(m.amount))+'</div><div class="grp-rp-status">'+(names.length?("已被领取："+escapeHtml(names.join("、"))):"等待群成员领取…")+'</div>';
+      }else{
+        rp.style.background=iClaimed?"#ffcccc":"#ff3b5c";
+        rp.style.cursor=iClaimed?"default":"pointer";
+        rp.innerHTML='<div class="red-packet-title">'+escapeHtml(p.name)+'的红包</div><div class="red-packet-amount">¥'+escapeHtml(String(m.amount))+'</div><div class="red-packet-status">'+(iClaimed?"已领取":"领取红包（仅你可领）")+'</div>';
+        if(!iClaimed){
+          rp.addEventListener("click",function(){
+            if(!Array.isArray(m.claimedBy)) m.claimedBy=[];
+            if(m.claimedBy.indexOf("me")>-1) return;
+            m.claimedBy.push("me"); saveGroups(); grpRenderMessages();
+            toast("你领取了 "+p.name+" 的红包 ¥"+m.amount);
+          });
+        }
+      }
+      holder.appendChild(rp);
+    }else{
+      var tb=document.createElement("div"); tb.className="bubble"; tb.textContent=m.text||""; holder.appendChild(tb);
+    }
+    row.appendChild(holder);
     wrap.appendChild(row);
   });
   requestAnimationFrame(function(){ wrap.scrollTop=wrap.scrollHeight; });
+}
+function grpPushMsg(gid,m){
+  var g=grpById(gid); if(!g) return null;
+  g.msgs.push(m);
+  if(g.msgs.length>400) g.msgs=g.msgs.slice(-400);
+  saveGroups();
+  if(grpCurrentId===gid&&$("groupRoomOverlay").classList.contains("open")) grpRenderMessages();
+  renderFriendList();
+  return m;
 }
 function grpPush(from,text,type){
   var g=grpById(grpCurrentId); if(!g) return null;
@@ -7343,6 +7746,14 @@ function openGroupRoom(id){
 $("grpBackBtn").addEventListener("click",function(){ $("groupRoomOverlay").classList.remove("open"); grpCurrentId=null; renderFriendList(); });
 function grpMemberReply(gid,fid){
   var g=grpById(gid); if(!g||g.members.indexOf(fid)<0) return;
+  // 成员小概率在群里发红包（只有我能领）
+  if(Math.random()<0.06){
+    setTimeout(function(){
+      var gg=grpById(gid); if(!gg||gg.members.indexOf(fid)<0) return;
+      grpPushMsg(gid,{from:fid,type:"redpacket",amount:(Math.random()*200+5).toFixed(2),claimedBy:[],time:new Date().toISOString()});
+    },1500+Math.random()*4000);
+    return;
+  }
   var bubbles=buildReplyBubblesFor(fid); if(!bubbles.length) bubbles=["收到～"];
   var minMs=Math.max(300,(parseInt(replySettings.minReplySec)||1)*1000);
   var maxMs=Math.max(minMs,Math.min((parseInt(replySettings.maxReplyMin)||1)*60000,25000));
@@ -7394,6 +7805,82 @@ $("grpEmojiBtn").addEventListener("click",function(){
     bar.appendChild(b);
   });
   bar.classList.add("open");
+});
+// ---- 群聊：照片/视频、表情包、红包 ----
+$("grpMoreBtn").addEventListener("click",function(e){ e.stopPropagation(); $("grpMoreMenu").classList.toggle("open"); });
+document.addEventListener("click",function(e){ var mm=$("grpMoreMenu"); if(mm&&!mm.contains(e.target)&&e.target!==$("grpMoreBtn")) mm.classList.remove("open"); });
+function grpMembersReply(g){ g.members.slice().forEach(function(fid){ grpMemberReply(g.id,fid); }); }
+$("grpMenuMediaBtn").addEventListener("click",function(){ $("grpMoreMenu").classList.remove("open"); $("grpMediaInput").click(); });
+$("grpMediaInput").addEventListener("change",async function(e){
+  var files=Array.from(e.target.files||[]); e.target.value=""; if(!files.length) return;
+  var g=grpById(grpCurrentId); if(!g) return;
+  var gid=g.id, imgIds=[], sent=0;
+  function flushPhotos(){
+    if(!imgIds.length) return;
+    grpPushMsg(gid,{from:"me",type:"photos",mediaIds:imgIds.slice(),time:new Date().toISOString()});
+    imgIds=[]; sent++;
+  }
+  for(var i=0;i<files.length;i++){
+    var file=files[i];
+    if(/^image\//.test(file.type)){
+      var dataUrl=await readImageFile(file,1280,1280,0.78,true);
+      if(!dataUrl){ toast("图片读取失败："+file.name); continue; }
+      var id="cm"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,6);
+      try{ await dbPut("chatMedia",{id:id,kind:"image",dataUrl:dataUrl,createdAt:Date.now()}); mediaUrlCache[id]=dataUrl; imgIds.push(id); }
+      catch(err){ toast("图片保存失败，存储空间可能不足"); }
+    }else if(/^video\//.test(file.type)){
+      if(file.size>15*1024*1024){ toast("视频超过15MB已跳过："+file.name); continue; }
+      flushPhotos();
+      var vid="cm"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,6);
+      try{
+        await dbPut("chatMedia",{id:vid,kind:"video",blob:file,createdAt:Date.now()});
+        grpPushMsg(gid,{from:"me",type:"video",mediaId:vid,time:new Date().toISOString()}); sent++;
+      }catch(err){ toast("视频保存失败，存储空间可能不足"); }
+    }else{ toast("不支持的文件："+file.name); }
+  }
+  flushPhotos();
+  if(sent){ var gg=grpById(gid); if(gg) grpMembersReply(gg); }
+});
+$("grpMenuStickerBtn").addEventListener("click",function(){
+  $("grpMoreMenu").classList.remove("open");
+  var panel=$("grpStickerPanel"), body=$("grpStickerBody");
+  if(panel.classList.contains("open")){ panel.classList.remove("open"); return; }
+  body.innerHTML="";
+  var pool=(stickersData||[]).filter(function(s){ return !s.owner||s.owner==="public"; });
+  if(!pool.length){ body.innerHTML='<div class="emoji-panel-empty" style="grid-column:1/-1;">公用表情库还没有表情，先去设置上传</div>'; }
+  pool.forEach(function(s){
+    var btn=document.createElement("button"); btn.type="button"; btn.className="sticker-send-btn";
+    btn.innerHTML='<img src="'+s.data+'" alt="sticker">';
+    btn.addEventListener("click",function(){
+      var g=grpById(grpCurrentId); if(!g) return;
+      grpPushMsg(g.id,{from:"me",type:"sticker",text:s.data,time:new Date().toISOString()});
+      panel.classList.remove("open");
+      grpMembersReply(g);
+    });
+    body.appendChild(btn);
+  });
+  panel.classList.add("open");
+});
+$("grpMessages").addEventListener("touchstart",function(){ $("grpStickerPanel").classList.remove("open"); },{passive:true});
+$("grpMenuRedPacketBtn").addEventListener("click",function(){
+  $("grpMoreMenu").classList.remove("open");
+  var g=grpById(grpCurrentId); if(!g) return;
+  var amount=prompt("请输入红包金额：","88");
+  if(!amount||isNaN(amount)||Number(amount)<=0) return;
+  var gid=g.id;
+  var m=grpPushMsg(gid,{from:"me",type:"redpacket",amount:String(amount),claimedBy:[],time:new Date().toISOString()});
+  toast("红包已发送，群内成员都可以领取");
+  // 我发的红包：群内每个联系人都能领
+  g.members.slice().forEach(function(fid){
+    setTimeout(function(){
+      var gg=grpById(gid); if(!gg||gg.members.indexOf(fid)<0||!m) return;
+      if(!Array.isArray(m.claimedBy)) m.claimedBy=[];
+      if(m.claimedBy.indexOf(fid)>-1) return;
+      m.claimedBy.push(fid); saveGroups();
+      if(grpCurrentId===gid&&$("groupRoomOverlay").classList.contains("open")) grpRenderMessages();
+      toast(getFriendProfile(fid).name+" 领取了你的红包");
+    },2000+Math.random()*8000);
+  });
 });
 // 群设置
 $("grpSettingsBtn").addEventListener("click",function(){
@@ -7508,7 +7995,9 @@ function gcallInviteMember(fid){
         gcall.seconds=0;
         gcall.secTimer=setInterval(function(){
           gcall.seconds++;
-          $("gcallTimer").textContent=pad2(Math.floor(gcall.seconds/60))+":"+pad2(gcall.seconds%60);
+          var t=pad2(Math.floor(gcall.seconds/60))+":"+pad2(gcall.seconds%60);
+          $("gcallTimer").textContent=t;
+          $("gcallPillTime").textContent=t;
         },1000);
       }
     }else{
@@ -7525,6 +8014,7 @@ function gcallEnd(byMe){
   gcallClear();
   $("gcallOverlay").classList.remove("open");
   $("gcallInvitePanel").classList.remove("open");
+  $("gcallPill").classList.add("hidden");
   var g=grpById(gid);
   if(g){
     var t=pad2(Math.floor(secs/60))+":"+pad2(secs%60);
@@ -7540,6 +8030,8 @@ $("grpCallBtn").addEventListener("click",function(){
   if(gcall.active){ toast("当前已有群通话"); return; }
   gcall={gid:g.id,state:{},timers:[],tick:null,secTimer:null,seconds:0,active:true};
   $("gcallTimer").textContent="";
+  $("gcallPillTime").textContent="00:00";
+  $("gcallPill").classList.add("hidden");
   $("gcallOverlay").classList.add("open");
   g.members.forEach(function(fid){ gcallInviteMember(fid); });
   gcallRender();
@@ -7580,6 +8072,18 @@ $("gcallAddBtn").addEventListener("click",function(){
   $("gcallInvitePanel").classList.add("open");
 });
 $("gcallInviteClose").addEventListener("click",function(){ $("gcallInvitePanel").classList.remove("open"); });
+// 群通话最小化 / 还原
+$("gcallMinBtn").addEventListener("click",function(){
+  if(!gcall.active) return;
+  $("gcallOverlay").classList.remove("open");
+  $("gcallInvitePanel").classList.remove("open");
+  $("gcallPill").classList.remove("hidden");
+});
+$("gcallPill").addEventListener("click",function(){
+  if(!gcall.active){ this.classList.add("hidden"); return; }
+  $("gcallOverlay").classList.add("open");
+  this.classList.add("hidden");
+});
 
 // ================= 朋友圈：多联系人互动 =================
 function zkMomentAuthor(m){ return m.author==="me"?"me":(m.author==="dream"?"fox":m.author); }
@@ -7841,6 +8345,7 @@ function openBubble2(fid){
   $("bubble2CssInput").value=(p&&p.bubbleCss)||"";
   $("bubble2LinkInput").value="";
   zkBubblePreview((p&&p.bubbleCss)||"");
+  try{ chatFontSyncUI(); }catch(e){}
   $("settingsBubblePage2").classList.add("open");
 }
 function zkSaveBubble2(css){
@@ -7935,6 +8440,133 @@ zkRebind("comboGalleryNext",function(){ if(cgIdx<zkGalleryList().length-1){ cgId
   var el=$("settingsBubblePage2"); if(el) $("settingsView").appendChild(el);
 })();
 
+  // ================= 第五轮：系统字体大小 / 聊天字体大小（分开运行） =================
+  if(typeof appearanceData.sysFontScale!=="number") appearanceData.sysFontScale=100;
+  if(typeof appearanceData.chatFontScale!=="number") appearanceData.chatFontScale=100;
+  if(typeof appearanceData.chatFontEnabled!=="boolean") appearanceData.chatFontEnabled=false;
+  var SYS_EXCLUDE_TOKENS=[".widget-main",".widget-sub",".w-",".pill",".star",".sub-",".app-",".tab-",".statusbar",".record-player",".vinyl",".play-btn",".media-",".heart",".bg-swatch",".sleep-timer"];
+  var CHAT_TOKENS=[".bubble",".msg-",".chat-",".grp-",".quote-",".typing",".music-card",".avatar-propose",".red-packet",".friend-",".emoji-panel",".emoji-send",".sticker-send",".pc-count",".photo-carousel",".chat-video"];
+  function fsRuleScope(sel){
+    var isChat=false,i;
+    for(i=0;i<CHAT_TOKENS.length;i++){ if(sel.indexOf(CHAT_TOKENS[i])>-1){ isChat=true; break; } }
+    if(isChat) return "chat";
+    for(i=0;i<SYS_EXCLUDE_TOKENS.length;i++){ if(sel.indexOf(SYS_EXCLUDE_TOKENS[i])>-1) return "skip"; }
+    return "sys";
+  }
+  function buildFontScaleSheets(){
+    var sysOut=[],chatOut=[];
+    function walkRules(rules,media){
+      for(var i=0;i<rules.length;i++){
+        var r=rules[i];
+        if(r.type===4){ walkRules(r.cssRules,r.conditionText); continue; }
+        if(r.type!==1||!r.style) continue;
+        var fs=r.style.getPropertyValue("font-size");
+        if(!fs) continue;
+        var scope=fsRuleScope(r.selectorText||"");
+        if(scope==="skip") continue;
+        var v=scope==="chat"?"--chat-font-scale":"--sys-font-scale";
+        var rule=r.selectorText+"{font-size:calc("+fs+" * var("+v+",1));}";
+        var block=media?("@media "+media+"{"+rule+"}"):rule;
+        (scope==="chat"?chatOut:sysOut).push(block);
+      }
+    }
+    try{ walkRules(document.styleSheets[0].cssRules,null); }catch(e){}
+    var st=document.getElementById("sysFontScaleStyle");
+    if(!st){ st=document.createElement("style"); st.id="sysFontScaleStyle"; document.head.appendChild(st); }
+    st.textContent=sysOut.join("\n");
+    var ct=document.getElementById("chatFontScaleStyle");
+    if(!ct){ ct=document.createElement("style"); ct.id="chatFontScaleStyle"; document.head.appendChild(ct); }
+    ct.textContent=chatOut.join("\n");
+  }
+  function fsInlineScope(el){
+    if(el.closest&&el.closest("#chatRoom,#groupRoomOverlay")) return "chat";
+    if(el.closest&&el.closest(".widget-main,.widget-sub,.media-section,.tab-bar,.statusbar,.record-player-wrap")) return "skip";
+    return "sys";
+  }
+  function fsScaleInline(el){
+    if(!el||el.nodeType!==1||!el.style) return;
+    if(el.id==="sysFontPreview"||el.id==="chatFontPreview") return;
+    var fs=el.style.fontSize;
+    if(!fs||fs.indexOf("var(--")>-1) return;
+    var scope=fsInlineScope(el);
+    if(scope==="skip") return;
+    if(!el.getAttribute("data-fs-base")) el.setAttribute("data-fs-base",fs);
+    var base=el.getAttribute("data-fs-base");
+    var v=scope==="chat"?"--chat-font-scale":"--sys-font-scale";
+    el.style.fontSize="calc("+base+" * var("+v+",1))";
+  }
+  function fsWalkInline(root){
+    if(!root) return;
+    if(root.nodeType===1){ fsScaleInline(root); }
+    var list=root.querySelectorAll?root.querySelectorAll("[style]"):[];
+    for(var i=0;i<list.length;i++){ if(list[i].style&&list[i].style.fontSize) fsScaleInline(list[i]); }
+  }
+  function applyFontScales(){
+    var root=document.documentElement;
+    root.style.setProperty("--sys-font-scale",String((appearanceData.sysFontScale||100)/100));
+    root.style.setProperty("--chat-font-scale",appearanceData.chatFontEnabled?String((appearanceData.chatFontScale||100)/100):"1");
+  }
+  var fsObserver=null;
+  function fsInit(){
+    buildFontScaleSheets();
+    applyFontScales();
+    fsWalkInline(document.querySelector(".phone"));
+    if(fsObserver) fsObserver.disconnect();
+    fsObserver=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var mu=muts[i];
+        if(mu.type==="childList"){
+          for(var j=0;j<mu.addedNodes.length;j++){ fsWalkInline(mu.addedNodes[j]); }
+        }else if(mu.type==="attributes"&&mu.target&&mu.target.style&&mu.target.style.fontSize&&mu.target.style.fontSize.indexOf("var(--")===-1){
+          fsScaleInline(mu.target);
+        }
+      }
+    });
+    fsObserver.observe(document.querySelector(".phone"),{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
+  }
+  // 系统字体大小设置页
+  $("settingsBtnFontSize").addEventListener("click",function(){
+    $("sysFontRange").value=appearanceData.sysFontScale||100;
+    $("sysFontVal").textContent=(appearanceData.sysFontScale||100)+"%";
+    $("sysFontPreview").style.fontSize=(14*(appearanceData.sysFontScale||100)/100)+"px";
+    $("settingsFontSizePage").classList.add("open");
+  });
+  $("fontSizeBackBtn").addEventListener("click",function(){ $("settingsFontSizePage").classList.remove("open"); });
+  $("sysFontRange").addEventListener("input",function(){
+    $("sysFontVal").textContent=this.value+"%";
+    $("sysFontPreview").style.fontSize=(14*parseInt(this.value)/100)+"px";
+  });
+  $("sysFontConfirmBtn").addEventListener("click",function(){
+    appearanceData.sysFontScale=parseInt($("sysFontRange").value)||100;
+    saveAppearance(); applyFontScales();
+    $("settingsFontSizePage").classList.remove("open");
+    toast("网站字体大小已设为 "+appearanceData.sysFontScale+"%");
+  });
+  $("sysFontResetBtn").addEventListener("click",function(){
+    appearanceData.sysFontScale=100; saveAppearance(); applyFontScales();
+    $("sysFontRange").value=100; $("sysFontVal").textContent="100%"; $("sysFontPreview").style.fontSize="14px";
+    toast("已恢复默认字体大小");
+  });
+  // 聊天字体大小（气泡 CSS 页内，独立于系统字体）
+  function chatFontSyncUI(){
+    $("chatFontToggle").checked=!!appearanceData.chatFontEnabled;
+    $("chatFontControls").style.display=appearanceData.chatFontEnabled?"flex":"none";
+    $("chatFontRange").value=appearanceData.chatFontScale||100;
+    $("chatFontVal").textContent=(appearanceData.chatFontScale||100)+"%";
+    $("chatFontPreview").style.fontSize=(14*(appearanceData.chatFontScale||100)/100)+"px";
+  }
+  $("chatFontToggle").addEventListener("change",function(){
+    appearanceData.chatFontEnabled=this.checked;
+    saveAppearance(); applyFontScales(); chatFontSyncUI();
+    toast(this.checked?"聊天字体大小已开启":"聊天字体大小已关闭（恢复默认）");
+  });
+  $("chatFontRange").addEventListener("input",function(){
+    appearanceData.chatFontScale=parseInt(this.value)||100;
+    $("chatFontVal").textContent=this.value+"%";
+    $("chatFontPreview").style.fontSize=(14*parseInt(this.value)/100)+"px";
+    saveAppearance(); applyFontScales();
+  });
+
   // ========== 启动 ==========
   refreshFriends();
   renderContactCards();
@@ -7956,6 +8588,10 @@ zkRebind("comboGalleryNext",function(){ if(cgIdx<zkGalleryList().length-1){ cgId
 
   setTimeout(checkPeriodReminder,3000);
   v2Init();
+  try{ fsInit(); }catch(e){}
+  try{ chatFontSyncUI(); }catch(e){}
+  try{ mailRescheduleAll(); }catch(e){}
+  setInterval(function(){ try{ if(replySettings.mailEnabled!==false){ allContacts().forEach(function(c){ if(!mailTimers[c.id]) mailScheduleFor(c.id); }); } }catch(e){} },600000);
 
 })();
 </script>
