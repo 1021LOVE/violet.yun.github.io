@@ -1136,6 +1136,32 @@
 /* 拍一拍库 */
 .poke-stats{ font-size:12px; color:#8b7aa8; }
 
+/* ===== 第四轮增强样式 ===== */
+/* 聊天顶栏：去掉色带、名字上移到灵动岛下方 */
+.chat-room-header{
+  background:transparent !important;
+  border-bottom:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  padding-top:calc(env(safe-area-inset-top, 20px) + 6px) !important;
+  padding-bottom:8px !important;
+}
+.chat-room-header .chat-room-title{ text-shadow:0 1px 6px rgba(255,255,255,.65); }
+@media (max-width:520px){
+  .chat-room-header{ padding-top:calc(env(safe-area-inset-top, 20px) + 2px) !important; }
+}
+/* 自定义气泡：允许挂饰溢出 */
+.chat-room .msg-row .bubble{ overflow:visible; }
+/* 气泡CSS设置页 */
+.bubble-link-row{ display:flex; gap:8px; }
+.bubble-link-row input{ flex:1; height:40px; border-radius:10px; border:1px solid rgba(150,110,200,.2); padding:0 12px; font-size:13px; outline:none; background:#fff; color:#3b2d4f; }
+.bubble-preview{ display:flex; flex-direction:column; gap:10px; background:#f6f1fc; border-radius:14px; padding:14px; }
+.bubble-preview .bp-row{ display:flex; }
+.bubble-preview .bp-row.me{ justify-content:flex-end; }
+.bubble-preview .bp-bubble{ max-width:70%; padding:7px 13px; border-radius:14px; font-size:13px; position:relative; }
+.bubble-preview .bp-row.them .bp-bubble{ background:#fff; color:#3b2d4f; }
+.bubble-preview .bp-row.me .bp-bubble{ background:linear-gradient(135deg,#c9a7f0,#a87edb); color:#fff; }
+
 </style>
 </head>
 
@@ -2318,6 +2344,28 @@
   <div class="mp-head"><span class="mp-emoji" id="moodEmoji">🥰</span><span id="moodHead">TA今天的心情</span></div>
   <div class="mp-text" id="moodText"></div>
   <div class="mp-hint">点击任意处关闭</div>
+</div>
+
+<!-- ===== 第四轮：按联系人气泡 CSS 设置页 ===== -->
+<div class="settings-subpage" id="settingsBubblePage2">
+  <div class="subpage-header"><button class="subpage-back" id="bubble2BackBtn">＜</button><span class="subpage-title" id="bubble2Title">气泡 CSS</span><div style="width:34px;"></div></div>
+  <div class="subpage-body">
+    <div class="ap-desc">粘贴 milk 等网站的气泡 CSS（支持 .message-sent / .message-received 及 ::before/::after 挂饰、外部图片），或填入 CSS 直链自动导入。仅对当前选择的联系人生效。</div>
+    <div class="bubble-link-row">
+      <input type="text" id="bubble2LinkInput" placeholder="https://...（.css 直链，可选）">
+      <button class="card-add-btn" id="bubble2LinkBtn">导入链接</button>
+    </div>
+    <textarea class="card-input" id="bubble2CssInput" style="min-height:180px;font-family:monospace;" placeholder="在此粘贴气泡 CSS 代码..."></textarea>
+    <div class="card-actions">
+      <button class="card-action-btn" id="bubble2ApplyBtn">应用并保存</button>
+      <button class="card-action-btn danger" id="bubble2ResetBtn">恢复默认</button>
+    </div>
+    <div class="settings-section-title">效果预览</div>
+    <div class="bubble-preview" id="bubble2Preview">
+      <div class="bp-row them"><div class="bp-bubble">这是TA的消息气泡</div></div>
+      <div class="bp-row me"><div class="bp-bubble">这是我的消息气泡</div></div>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -7742,6 +7790,149 @@ showDailySummary=function(dateStr){
   setInterval(function(){ try{ zkRollMoods(); }catch(e){} },3600000);
   // 声音页初始状态
   sndRenderPage();
+})();
+
+// ================= 第四轮增强模块 =================
+// ---------- 按联系人气泡 CSS（自动识别 milk 写法 / CSS 链接） ----------
+var bubble2Fid=null;
+function zkBubbleProfile(fid){ return fid==="fox"?getDreamProfile():((appearanceData.contacts||[]).find(function(c){ return c.id===fid; })||null); }
+function zkTranslateBubbleCss(css){
+  if(!css) return "";
+  var out=String(css);
+  // milk 等站点选择器 → 本站聊天气泡（限定在私聊房间，不影响群聊）
+  out=out.replace(/\.message-sent\b/g,".chat-room .msg-row.me .bubble");
+  out=out.replace(/\.message-received\b/g,".chat-room .msg-row.them .bubble");
+  // 兼容个别站点写法
+  out=out.replace(/\.msg-sent\b/g,".chat-room .msg-row.me .bubble");
+  out=out.replace(/\.msg-received\b/g,".chat-room .msg-row.them .bubble");
+  // 先中和默认小尾巴，再让用户自定义（含 !important）覆盖
+  var reset=".chat-room .msg-row.me .bubble::before,.chat-room .msg-row.them .bubble::before,.chat-room .msg-row.me .bubble::after,.chat-room .msg-row.them .bubble::after{content:none!important;border:0!important;right:auto!important;left:auto!important;top:auto!important;bottom:auto!important;width:0!important;height:0!important;background:none!important;transform:none!important;}";
+  return reset+"\n"+out;
+}
+function zkApplyBubbleFor(fid){
+  var st=document.getElementById("zkBubbleStyle");
+  if(!st){ st=document.createElement("style"); st.id="zkBubbleStyle"; document.head.appendChild(st); }
+  var p=fid?zkBubbleProfile(fid):null;
+  var css=p&&p.bubbleCss?p.bubbleCss:"";
+  st.textContent=css?zkTranslateBubbleCss(css):"";
+}
+function zkResolveBubbleInput(text){
+  var t=String(text||"").trim();
+  if(/^https?:\/\//i.test(t)&&t.indexOf("{")===-1){
+    return fetch(t).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.text(); }).then(function(css){
+      if(css.indexOf("{")===-1) throw new Error("not css");
+      return css;
+    });
+  }
+  return Promise.resolve(t);
+}
+function zkBubblePreview(css){
+  var st=document.getElementById("zkBubblePreviewStyle");
+  if(!st){ st=document.createElement("style"); st.id="zkBubblePreviewStyle"; document.head.appendChild(st); }
+  if(!css){ st.textContent=""; return; }
+  var out=String(css).replace(/\.message-sent\b/g,"#bubble2Preview .bp-row.me .bp-bubble").replace(/\.message-received\b/g,"#bubble2Preview .bp-row.them .bp-bubble");
+  var reset="#bubble2Preview .bp-bubble::before,#bubble2Preview .bp-bubble::after{content:none;}";
+  st.textContent=reset+"\n"+out;
+}
+function openBubble2(fid){
+  bubble2Fid=fid;
+  var p=zkBubbleProfile(fid);
+  $("bubble2Title").textContent="气泡 CSS · "+(p?p.name:"");
+  $("bubble2CssInput").value=(p&&p.bubbleCss)||"";
+  $("bubble2LinkInput").value="";
+  zkBubblePreview((p&&p.bubbleCss)||"");
+  $("settingsBubblePage2").classList.add("open");
+}
+function zkSaveBubble2(css){
+  var p=zkBubbleProfile(bubble2Fid); if(!p) return;
+  p.bubbleCss=css||""; saveAppearance();
+  zkBubblePreview(css);
+  if(typeof currentFriendId!=="undefined"&&currentFriendId===bubble2Fid) zkApplyBubbleFor(bubble2Fid);
+}
+$("bubble2BackBtn").addEventListener("click",function(){ $("settingsBubblePage2").classList.remove("open"); });
+$("bubble2ApplyBtn").addEventListener("click",function(){
+  var raw=$("bubble2CssInput").value;
+  zkResolveBubbleInput(raw).then(function(css){
+    $("bubble2CssInput").value=css;
+    zkSaveBubble2(css);
+    toast(css?"气泡 CSS 已应用并保存":"已清空自定义气泡");
+  }).catch(function(){ toast("链接无法读取（可能跨域），请直接粘贴 CSS 代码"); });
+});
+$("bubble2LinkBtn").addEventListener("click",function(){
+  var url=$("bubble2LinkInput").value.trim();
+  if(!url){ toast("请先填入 CSS 链接"); return; }
+  zkResolveBubbleInput(url).then(function(css){
+    $("bubble2CssInput").value=css; zkSaveBubble2(css); toast("已从链接导入并应用");
+  }).catch(function(){ toast("链接无法读取（可能跨域），请直接粘贴 CSS 代码"); });
+});
+$("bubble2ResetBtn").addEventListener("click",function(){
+  $("bubble2CssInput").value=""; zkSaveBubble2(""); toast("已恢复默认气泡");
+});
+$("bubble2CssInput").addEventListener("input",function(){ zkBubblePreview(this.value); });
+// 入口改为：先选联系人 → 再进入 CSS 页
+function zkBubbleEntry(){
+  cpPick("气泡 CSS","选择要设置聊天气泡的联系人",function(fid){ openBubble2(fid); });
+}
+zkRebind("settingsBtnBubble",zkBubbleEntry);
+zkRebind("btnChangeBubbleCss",function(){ appearanceOverlay.classList.remove("open"); zkBubbleEntry(); });
+// 进入聊天房间时按联系人应用气泡
+var _origOpenChatRoom2=openChatRoom;
+openChatRoom=function(fid){ _origOpenChatRoom2(fid); try{ zkApplyBubbleFor(fid); }catch(e){} };
+
+// ---------- 随机组合：局内设置「展示」+ 按联系人翻页 + 长按删除 ----------
+function zkGalleryList(){
+  var fid=combo&&combo.fid;
+  return comboSaved.filter(function(c){ return !fid||c.fid===fid; });
+}
+comboGalleryRender=function(){
+  var stage=$("comboGalleryStage"); stage.innerHTML="";
+  var list=zkGalleryList();
+  if(!list.length){ stage.innerHTML='<div class="card-empty" style="margin-top:40%;">TA还没有收藏的留言字卡</div>'; $("comboGalleryCount").textContent="0/0"; return; }
+  cgIdx=Math.max(0,Math.min(list.length-1,cgIdx));
+  list.forEach(function(c,i){
+    var off=i-cgIdx;
+    var card=document.createElement("div"); card.className="combo-big-card cg-card";
+    card.innerHTML='<div class="combo-big-title">留 言 字 卡</div><div class="combo-big-text"></div><div style="font-size:10px;color:#c9a0b4;text-align:center;margin-top:12px;"></div>';
+    card.querySelector(".combo-big-text").textContent=c.text;
+    card.lastElementChild.textContent=c.date+" "+c.time+" · 与「"+getFriendProfile(c.fid).name+"」 · 长按删除";
+    if(off<0){ card.style.transform="translate(-50%,-50%) scale(.85) translateY(60px)"; card.style.opacity="0"; card.style.pointerEvents="none"; }
+    else if(off===0){ card.style.transform="translate(-50%,-50%) scale(1)"; card.style.opacity="1"; card.style.zIndex="10"; }
+    else if(off<=3){ card.style.transform="translate(-50%,-50%) scale("+(1-off*0.05)+") translateY("+(-off*14)+"px)"; card.style.opacity=String(1-off*0.25); card.style.zIndex=String(10-off); card.style.pointerEvents="none"; }
+    else{ card.style.opacity="0"; card.style.pointerEvents="none"; }
+    if(off===0){
+      var pt=null;
+      card.addEventListener("pointerdown",function(){ pt=setTimeout(function(){ pt=null;
+        if(confirm("删除这张留言字卡吗？")){
+          comboSaved=comboSaved.filter(function(x){ return x.id!==c.id; });
+          saveComboSaved(); cgIdx=Math.max(0,cgIdx-1); comboGalleryRender(); toast("已删除");
+        }
+      },600); });
+      ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ card.addEventListener(ev,function(){ if(pt){ clearTimeout(pt); pt=null; } }); });
+    }
+    stage.appendChild(card);
+  });
+  $("comboGalleryCount").textContent=(cgIdx+1)+"/"+list.length;
+};
+zkRebind("comboGalleryPrev",function(){ if(cgIdx>0){ cgIdx--; comboGalleryRender(); } });
+zkRebind("comboGalleryNext",function(){ if(cgIdx<zkGalleryList().length-1){ cgIdx++; comboGalleryRender(); } });
+// 局内设置新增「展示」按钮
+(function(){
+  var side=$("comboSide");
+  var btn=document.createElement("button"); btn.className="cs-btn"; btn.id="comboShowGalleryBtn";
+  btn.style.background="#ffeef4"; btn.style.fontWeight="700";
+  btn.textContent="🌸 展示TA的留言收藏";
+  var resume=$("comboResumeBtn");
+  side.insertBefore(btn,resume);
+  btn.addEventListener("click",function(){
+    cgIdx=0; comboGalleryRender();
+    $("comboGallery").classList.add("open");
+    if(combo.phase==="select"&&!combo.paused){ combo.paused=true; combo.pausedAt=Date.now(); }
+  });
+})();
+
+// ---------- 启动时挂载新设置页 ----------
+(function(){
+  var el=$("settingsBubblePage2"); if(el) $("settingsView").appendChild(el);
 })();
 
   // ========== 启动 ==========
