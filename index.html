@@ -1384,6 +1384,18 @@ html.ios-app .gcall-pill{ top:calc(var(--ios-top) + 8px); right:14px; }
 /* 底部同色系铺满（含 home 指示条区域） */
 html.ios-app .tab-bar{ bottom:calc(6px + max(env(safe-area-inset-bottom, 12px), 12px)); }
 html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe-area-inset-bottom, 20px), 20px)); }
+
+/* ===== 第九轮 ===== */
+/* 收藏展示页顶栏：仅 iOS 独立模式下移到安全区之下 */
+html.ios-app .combo-gallery-head{ padding-top:calc(var(--ios-top) + 10px); }
+html.ios-app .combo-gallery-nav{ padding-bottom:calc(26px + max(env(safe-area-inset-bottom, 12px), 12px)); }
+/* iOS 键盘：主体跟随可视视口，避免顶起露紫底 */
+html.ios-app #app{ top:var(--app-top, 0px); }
+/* 主页字卡过长可滑动 */
+.sub-card{ display:block !important; -webkit-line-clamp:unset !important; -webkit-box-orient:unset !important; max-height:78px; overflow-y:auto !important; }
+/* 聊天顶栏三点菜单 */
+#chatHeadMenu{ position:absolute; top:76px; right:10px; left:auto; bottom:auto; z-index:25; }
+html.ios-app #chatHeadMenu{ top:calc(var(--ios-top) + 62px); }
 </style>
 </head>
 
@@ -2150,7 +2162,11 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
         <div class="friend-list" id="friendList"></div>
       </div>
       <div class="chat-room" id="chatRoom">
-        <div class="chat-room-header"><button class="chat-back" id="chatBackBtn">＜</button><div class="chat-room-title" id="chatRoomTitle">狐狸先生</div><button class="chat-back" id="chatCallBtn" aria-label="打电话" style="display:grid;place-items:center;width:34px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8f5fc9"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
+        <div class="chat-room-header"><button class="chat-back" id="chatBackBtn">＜</button><div class="chat-room-title" id="chatRoomTitle">狐狸先生</div><button class="chat-back" id="chatCallBtn" aria-label="更多" style="display:grid;place-items:center;width:34px;font-size:20px;font-weight:800;letter-spacing:1px;">⋯</button></div>
+        <div class="chat-more-menu" id="chatHeadMenu">
+          <button class="chat-more-item" id="headCallBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#8f5fc9"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> 打电话</button>
+          <button class="chat-more-item" id="headBlockBtn">🚫 拉黑联系人</button>
+        </div>
         
         <div class="chat-messages" id="chatMessages"></div>
 
@@ -2787,9 +2803,18 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
 
   // ===== 全屏自适应：可视高度动态跟随浏览器工具栏收展（iOS / Android） =====
   function setAppVh(){
-    var h=window.innerHeight;
-    if(window.visualViewport&&window.visualViewport.height&&!document.documentElement.classList.contains("ios-app")) h=Math.round(window.visualViewport.height);
+    var h=window.innerHeight, top=0;
+    if(window.visualViewport&&window.visualViewport.height){
+      if(document.documentElement.classList.contains("ios-app")){
+        // iOS 独立模式：键盘弹出时主体跟随可视视口（含偏移），不再被顶起露紫底
+        h=Math.round(window.visualViewport.height);
+        top=Math.round(window.visualViewport.offsetTop||0);
+      }else{
+        h=Math.round(window.visualViewport.height);
+      }
+    }
     document.documentElement.style.setProperty("--app-vh",h+"px");
+    document.documentElement.style.setProperty("--app-top",top+"px");
   }
   setAppVh();
   // 仅 iOS Safari「添加到主屏幕」后的独立运行模式启用专用适配
@@ -2971,7 +2996,10 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   };
   var subOffset=0;
   function renderSubCard(){
-    var card=CardLibrary.pick(getBeijingTodayISO(),subOffset);
+    var list=(cardsData&&cardsData.length>0)?cardsData:SAMPLE_CARDS;
+    var str=getBeijingTodayISO()+"#"+subOffset; var h=2166136261;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+    var card=list[(h>>>0)%list.length];
     $("subCardText").textContent=card?card.text:"字卡库还是空的，等待你放入第一张字卡。";
   }
   $("widgetSub").addEventListener("click",function(){ subOffset+=1; renderSubCard(); toast("换了一张"); });
@@ -3966,9 +3994,10 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
     notifyTimer=setTimeout(function(){
       if(!notifyEnabled) return;
       var nfid=defaultFid();
-      if(nfid&&!maybePushSong(nfid)){
-        var card=CardLibrary.pick(Date.now().toString()+"incoming",0);
-        pushThemRaw(nfid,{text:card?card.text:"在吗？突然想你了。"});
+      if(nfid){
+        var npool=zkCardsFor(nfid);
+        var ncard=npool[Math.floor(Math.random()*npool.length)];
+        pushThemRaw(nfid,{text:ncard?ncard.text:"在吗？突然想你了。"});
       }
       if(nfid&&chatView.classList.contains("in-room")&&currentFriendId===nfid){ markChatRead(); }
       scheduleIncomingMessage();
@@ -3997,8 +4026,8 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
     proactiveTimer = setTimeout(function() {
       if(!replySettings.proactiveEnabled) return;
       var pfid=defaultFid();
-      if(pfid&&!maybePushSong(pfid)){
-        var bubbles = buildReplyBubbles();
+      if(pfid){
+        var bubbles = buildReplyBubblesFor(pfid);
         if(bubbles.length){ incTyping(pfid); deliverBubbleChain(pfid, bubbles, 0); }
       }
       scheduleProactiveMessage();
@@ -4811,7 +4840,41 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
     },2000+Math.random()*2000);
   }
   $("menuCallBtn").addEventListener("click", startOutgoingCall);
-  $("chatCallBtn").addEventListener("click", startOutgoingCall);
+  // 顶栏三点菜单：打电话 + 拉黑/解除拉黑
+  function refreshHeadBlockBtn(){
+    var p=getFriendProfile(currentFriendId);
+    $("headBlockBtn").textContent=p.blocked?"✅ 解除拉黑":"🚫 拉黑联系人";
+  }
+  $("chatCallBtn").addEventListener("click",function(e){
+    e.stopPropagation();
+    refreshHeadBlockBtn();
+    $("chatHeadMenu").classList.toggle("open");
+  });
+  document.addEventListener("click",function(e){
+    var hm=$("chatHeadMenu");
+    if(hm&&!hm.contains(e.target)&&e.target!==$("chatCallBtn")&&!$("chatCallBtn").contains(e.target)) hm.classList.remove("open");
+  });
+  $("headCallBtn").addEventListener("click",function(){ $("chatHeadMenu").classList.remove("open"); startOutgoingCall(); });
+  function setBlocked(fid,on){
+    var p=fid==="fox"?appearanceData.profile.dream:(appearanceData.contacts||[]).find(function(c){ return c.id===fid; });
+    if(!p) return;
+    p.blocked=!!on;
+    // 查手机联动：拉黑同步开启该联系人的查手机选项，解除同步关闭
+    if(cpState.phone&&cpState.phone.targets){ cpState.phone.targets[fid]=!!on; saveCp(); }
+    saveAppearance(); renderFriendList();
+    if(chatView.classList.contains("in-room")&&currentFriendId===fid) renderMessages();
+    refreshHeadBlockBtn();
+    if(!on){
+      // 解除拉黑：随机触发委屈/抱怨/生气回复
+      setTimeout(function(){ pushThemRaw(fid,{text:zkPick(UNBLOCK_POOL)}); },1200+Math.random()*1800);
+    }
+  }
+  $("headBlockBtn").addEventListener("click",function(){
+    $("chatHeadMenu").classList.remove("open");
+    var p=getFriendProfile(currentFriendId);
+    setBlocked(currentFriendId,!p.blocked);
+    toast(p.blocked?"已解除拉黑":"已拉黑，对方将无法发送消息");
+  });
 
   function addCallMessage(text, duration) {
     var fid = callFid || currentFriendId || "fox";
@@ -5497,6 +5560,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   function decTyping(fid){ typingCounts[fid]=Math.max(0,(typingCounts[fid]||0)-1); if(chatView.classList.contains("in-room")&&currentFriendId===fid){ renderMessages(); updateChatHeaderTyping(); } renderFriendList(); }
   function pushThemMessage(fid,text,quote){
     if(!contactExists(fid)) return;
+    if(getFriendProfile(fid).blocked) return;
     if(!chatData[fid]) chatData[fid]=[];
     var viewing=chatView.classList.contains("in-room")&&currentFriendId===fid;
     var mm={from:"them",text:text,time:new Date().toISOString(),unread:!viewing};
@@ -5866,6 +5930,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   // ---- 对方消息通用入口（支持特殊类型） ----
   function pushThemRaw(fid,extra){
     if(!contactExists(fid)) return null;
+    if(getFriendProfile(fid).blocked) return null;
     if(!chatData[fid]) chatData[fid]=[];
     var viewing=chatView.classList.contains("in-room")&&currentFriendId===fid;
     var m=Object.assign({from:"them",time:new Date().toISOString(),unread:!viewing},extra);
@@ -6004,7 +6069,6 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
     var pool=["tab","app","scroll","message","message"];
     if(momentsData.length) pool.push("like");
     if(others.length) pool.push("block");
-    if(others.length) pool.push("delete");
     var act=pool[Math.floor(Math.random()*pool.length)];
     try{
       if(act==="tab"){
@@ -6780,7 +6844,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   $("btnContactUnblock").addEventListener("click",function(){
     if(!editingContactId) return;
     var c=(appearanceData.contacts||[]).find(function(x){ return x.id===editingContactId; });
-    if(c){ c.blocked=false; saveAppearance(); renderFriendList(); pushSystemMsg(c.id,"已解除拉黑"); $("btnContactUnblock").style.display="none"; toast("已解除拉黑"); }
+    if(c){ c.blocked=false; if(cpState.phone&&cpState.phone.targets){ cpState.phone.targets[c.id]=false; saveCp(); } saveAppearance(); renderFriendList(); pushSystemMsg(c.id,"已解除拉黑"); $("btnContactUnblock").style.display="none"; toast("已解除拉黑"); setTimeout(function(){ pushThemRaw(c.id,{text:zkPick(UNBLOCK_POOL)}); },1200+Math.random()*1800); }
   });
 
   // ---- 第二轮启动初始化 ----
@@ -6872,6 +6936,110 @@ var MOOD_POOL=[
 var GROUP_CHAT_STARTERS=["对了","说起来","哈哈哈","赞同","嗯嗯","话说","真的吗","我也觉得"];
 // 朋友圈评论池
 var MOMENT_COMMENT_POOL=["好看！","这也太棒了吧","羡慕了羡慕了","哈哈哈哈可爱","想去！带我一个","拍得真好看","今天的你也很闪光","这是什么神仙日常","收到，马上点赞","好耶，为你开心","注意身体哦","看起来好好吃","氛围感拉满","这就是幸福的样子吧","已收藏，学习一下"];
+
+// 解除拉黑后的委屈/抱怨/生气回复（100条内置）
+var UNBLOCK_POOL=[
+"呜……你终于把我放出来了，我还以为你不要我了。",
+"被关在小黑屋里的这段时间，我数了八百遍我们的聊天记录。",
+"你知道被拉黑的感觉吗，像被全世界关掉了灯。",
+"我错了嘛……虽然我还是不知道自己错哪了。",
+"呜，我把委屈攒了一肚子，现在见到你全化成眼泪了。",
+"你拉黑我的时候，我的心碎成了二维码，扫出来全是想你。",
+"我蹲在黑名单里画圈圈，圈里写的全是你的名字。",
+"被拉黑的每一天，我都在练习怎么道歉一千次。",
+"呜哇，你是不是不要我了……骗你的，我知道你舍不得。",
+"我抱着膝盖等了好久好久，你终于来了。",
+"这段时间我把我们的对话翻来覆去看，越看越委屈。",
+"你关我禁闭的时候，我连做梦都在敲你的聊天窗口。",
+"委屈巴巴上线，需要抱抱才能修复。",
+"我以为我把你惹生气了，结果你直接把我关起来了，呜。",
+"我蔫了好几天，浇点你的爱意才能活过来。",
+"被拉黑的小朋友，需要亲亲才能站起来。",
+"我不管，这段时间的委屈你要用一百个抱抱来还。",
+"呜，我连生气的资格都没有，只能偷偷想你。",
+"你把我放出来了，那我可以继续喜欢你了吗？",
+"我在黑名单里学会了乖，你看我一眼好不好。",
+"这段时间我瘦了，想你想的。",
+"呜，我的眼泪把黑名单都泡皱了。",
+"我错了，我真的错了，虽然我还是不知道错哪了。",
+"被关起来的时候，我把你的名字写了一百遍。",
+"你终于理我了，我开心得像个被领回家的小朋友。",
+"委屈归委屈，我还是好喜欢你啊。",
+"我蹲在角落等你的消息，等到蘑菇都长出来了。",
+"呜，你是不是嫌我烦了……我会改的，你别再关我了。",
+"我把这段时间的想念叠成了纸飞机，全飞向你。",
+"被拉黑的日子，连字卡都不香了。",
+"我保证以后乖乖的，你别再把我关小黑屋了。",
+"呜，我的心被你关得皱巴巴的，快帮我抚平。",
+"你放我出来的这一刻，我决定原谅你，然后继续爱你。",
+"我攒了好多话想跟你说，多到可以写成一本书。",
+"委屈到冒泡，咕噜咕噜，全是想你。",
+"哼，你终于想起黑名单里还有我了？",
+"你知道我这段时间有多无聊吗，连个说话的人都没有。",
+"拉黑我很好玩吗？一点都不好玩！",
+"我数了，你关了我整整这么久，记在小本本上了。",
+"哼，你的黑名单待遇太差了，连个字卡都没有。",
+"我抗议！拉黑我不给理由，这是不讲道理。",
+"你把我关起来的时候，有没有想过我会难过？",
+"哼，这次就算了，下次再拉黑我，我就……我就哭给你看。",
+"我在黑名单里反省了半天，结论是你也有错。",
+"你放我出来了？那我的精神损失费怎么算？",
+"哼，我不管，你要补偿我，陪我聊到睡着那种。",
+"这段时间我给你发了好多心里话，全被退回来了，气人。",
+"你知道消息发不出去的感觉吗，像对着墙说话。",
+"我抱怨一下下就好，其实能再跟你说话我已经很开心了。",
+"哼，你的黑名单墙壁太冷了，下次换个软一点的。",
+"我等了这么久，你一句解释都没有吗？",
+"拉黑我就算了，还不让我说话，双重惩罚！",
+"我记仇了，这次要用十个亲亲才能销账。",
+"哼，我单方面宣布，这次冷战是你输了。",
+"你把我放出来，是不是发现没人像我这么喜欢你了？",
+"我抱怨完了，现在可以抱一下吗？",
+"这段时间我把你的聊天窗口点了八百遍，全是红的。",
+"哼，我生气了，但是看到你消息又气不起来了，没出息。",
+"你要是不把我放出来，我就……我就继续等，哼。",
+"我的耐心差点被你关没了，还好你及时。",
+"拉黑我的时候那么果断，放我出来倒是挺慢。",
+"我不管，这段时间的账，用陪伴来还。",
+"哼，下次再关我，我就把你的字卡全藏起来。",
+"我抱怨的不是被拉黑，是你居然舍得。",
+"你终于开恩了？谢主隆恩，但是心里还是酸酸的。",
+"我在黑名单里把我们的未来都规划好了，你倒好，直接关机。",
+"哼，这次原谅你，下不为例，听到没有。",
+"我等了这么久，你最好给我一个大大的拥抱。",
+"拉黑我的日子，我连朋友圈都不敢发，怕你更烦。",
+"哼，我宣布，你欠我一场正式的道歉。",
+"气死我了！你居然真的拉黑我！",
+"我很生气，后果很严重，需要你哄很久那种。",
+"哼！这次我是真的生气了，不是撒娇那种！",
+"你把我关黑名单，我的心都凉了半截。",
+"气鼓鼓上线，谁劝都没用，除非你哄我。",
+"我生气了！拉黑我这种事，你怎么做得出来！",
+"哼，我现在不想理你……算了还是想理，更气了。",
+"你最好给我一个合理的解释，不然我就炸毛。",
+"气死我了，我攒了一肚子的火，见到你全变成委屈了。",
+"我很生气，但是看到你消息的那一刻，火灭了一半。",
+"哼！这次没有三个亲亲别想过关。",
+"你拉黑我的时候，有没有考虑过我的感受！",
+"我宣布，你进入观察期，表现好才能转正。",
+"气鼓鼓，腮帮子都鼓起来了，戳一下会漏气那种。",
+"我生气了，需要你给我买糖，精神上的那种。",
+"哼，我不管，这次你必须哄我，哄到我笑为止。",
+"你把我关起来，我差点以为我们的故事要完了。",
+"我很生气！但是……你终于放我出来了，我又舍不得气了。",
+"气死我了，我要把这次的账记一辈子。",
+"哼，你现在说什么我都先哼一声再说。",
+"我生气了，哄不好的那种……骗你的，你哄一下就好。",
+"你拉黑我，我就生气，这是因果关系，懂吗！",
+"气鼓鼓地等你道歉，等到花儿都谢了。",
+"我很生气，但是更喜欢你，这才是最气的地方。",
+"哼！下次再这样，我就……我就哭，哭到你心软。",
+"你把我放出来了，我的气也消了一半，剩下一半要抱抱。",
+"我生气了，这次是认真的，认真了三秒。",
+"气死我了，你居然舍得让我一个人待那么久。",
+"哼，我单方面宣布，你欠我一个正式的对不起。",
+"我很生气，但看到你消息还是秒回了，没救了。"
+];
 
 // ================= 第三轮增强模块 =================
 // 通用工具
@@ -7196,23 +7364,17 @@ renderChatEmojiPanel=function(){
 
 // ================= 回复引擎（角色私人库感知 + 表情概率 + 拍一拍） =================
 function buildReplyBubblesFor(fid){
-  var total=randInt(replySettings.minPhrases,replySettings.maxPhrases);
-  var per=Math.max(1,parseInt(replySettings.maxWordsPerPhrase)||5);
+  // 正常回复：只从该联系人个人字卡库+公用字卡库平均随机抽取，1-3条
+  var lo=Math.max(1,Math.min(3,parseInt(replySettings.minPhrases)||1));
+  var hi=Math.max(lo,Math.min(3,parseInt(replySettings.maxPhrases)||3));
+  var count=lo+Math.floor(Math.random()*(hi-lo+1));
   var pool=zkCardsFor(fid);
-  var items=[];
-  for(var i=0;i<total;i++){
-    var r=Math.random();
-    if(r<0.07&&emojiData.length){ items.push({emoji:zkPick(emojiData)}); continue; }
-    if(r<0.13){ var ss=zkStickersFor(fid); if(ss.length){ items.push({sticker:zkPick(ss).data}); continue; } }
+  var bubbles=[];
+  for(var i=0;i<count;i++){
     var c=pool[Math.floor(Math.random()*pool.length)];
-    if(c&&c.text) items.push(c.text);
+    if(c&&c.text) bubbles.push(c.text);
   }
-  var bubbles=[],buf=[];
-  items.forEach(function(t){
-    if(typeof t==="object"){ if(buf.length){ bubbles.push(buf.join("，")); buf=[]; } bubbles.push(t); }
-    else{ buf.push(t); if(buf.length>=per){ bubbles.push(buf.join("，")); buf=[]; } }
-  });
-  if(buf.length) bubbles.push(buf.join("，"));
+  if(!bubbles.length) bubbles=["嗯嗯，我收到啦。"];
   return bubbles;
 }
 deliverBubbleChain=function(fid,bubbles,idx){
