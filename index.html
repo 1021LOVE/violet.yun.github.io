@@ -1347,7 +1347,7 @@
 /* ===== 第七轮：仅 iOS Safari 添加到主屏幕后的独立运行模式适配 ===== */
 html.ios-app{ --ios-top: max(env(safe-area-inset-top, 44px), 44px); background:#f4edfd; }
 html.ios-app body{ background:linear-gradient(180deg,#fcf9ff 0%,#f4edfd 100%); background-attachment:fixed; }
-html.ios-app #app{ position:fixed; top:0; left:0; right:0; bottom:auto; height:100vh; height:100dvh; height:100lvh; }
+html.ios-app #app{ position:fixed; top:0; left:0; right:0; bottom:auto; height:var(--app-vh,100dvh); }
 html.ios-app .phone{ width:100%; height:100%; }
 /* 主页：颜色顶到最上，功能整体下移到安全区之下 */
 html.ios-app .phone-inner{ padding-top:calc(var(--ios-top) + 14px); padding-bottom:calc(96px + max(env(safe-area-inset-bottom, 20px), 20px)); }
@@ -1356,7 +1356,10 @@ html.ios-app .chat-friends{ padding-top:calc(var(--ios-top) + 14px); }
 html.ios-app .settings-inner{ padding-top:calc(var(--ios-top) + 14px); }
 html.ios-app .subpage-header{ padding-top:calc(var(--ios-top) + 10px); }
 html.ios-app .overlay-header{ padding-top:calc(var(--ios-top) + 10px); }
-html.ios-app .chat-room-header{ padding-top:calc(var(--ios-top) + 10px) !important; }
+html.ios-app .chat-room-header{ padding-top:calc(var(--ios-top) + 22px) !important; }
+html.ios-app .chat-input-bar{ padding-bottom:calc(10px + max(env(safe-area-inset-bottom, 12px), 12px)); }
+html.ios-app .grp-input-bar{ padding-bottom:calc(10px + max(env(safe-area-inset-bottom, 12px), 12px)); }
+html.ios-app .chat-view.in-room{ background:#fcf9f2 !important; }
 html.ios-app .novel-reader-header{ padding-top:calc(var(--ios-top) + 10px); }
 html.ios-app .movie-player-header{ padding-top:calc(var(--ios-top) + 10px); }
 html.ios-app .survey-panel{ padding-top:calc(var(--ios-top) + 10px); }
@@ -1379,7 +1382,7 @@ html.ios-app .gcall-add{ top:14px; right:14px; }
 html.ios-app #gcallMinBtn{ top:14px; left:14px; }
 html.ios-app .gcall-pill{ top:calc(var(--ios-top) + 8px); right:14px; }
 /* 底部同色系铺满（含 home 指示条区域） */
-html.ios-app .tab-bar{ bottom:calc(8px + max(env(safe-area-inset-bottom, 20px), 20px)); }
+html.ios-app .tab-bar{ bottom:calc(6px + max(env(safe-area-inset-bottom, 12px), 12px)); }
 html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe-area-inset-bottom, 20px), 20px)); }
 </style>
 </head>
@@ -2147,7 +2150,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
         <div class="friend-list" id="friendList"></div>
       </div>
       <div class="chat-room" id="chatRoom">
-        <div class="chat-room-header"><button class="chat-back" id="chatBackBtn">＜</button><div class="chat-room-title" id="chatRoomTitle">狐狸先生</div><div style="width:34px;"></div></div>
+        <div class="chat-room-header"><button class="chat-back" id="chatBackBtn">＜</button><div class="chat-room-title" id="chatRoomTitle">狐狸先生</div><button class="chat-back" id="chatCallBtn" aria-label="打电话" style="display:grid;place-items:center;width:34px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8f5fc9"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button></div>
         
         <div class="chat-messages" id="chatMessages"></div>
 
@@ -2785,7 +2788,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   // ===== 全屏自适应：可视高度动态跟随浏览器工具栏收展（iOS / Android） =====
   function setAppVh(){
     var h=window.innerHeight;
-    if(window.visualViewport&&window.visualViewport.height) h=Math.round(window.visualViewport.height);
+    if(window.visualViewport&&window.visualViewport.height&&!document.documentElement.classList.contains("ios-app")) h=Math.round(window.visualViewport.height);
     document.documentElement.style.setProperty("--app-vh",h+"px");
   }
   setAppVh();
@@ -4785,7 +4788,7 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
   });
   callPill.addEventListener("click",function(){ callShowScreen(); });
 
-  $("menuCallBtn").addEventListener("click", function(){
+  function startOutgoingCall(){
     if(currentCallState!=="idle"){ toast("当前已有通话"); return; }
     chatMoreMenu.classList.remove("open");
     callFid=currentFriendId||"fox"; callSetProfile(callFid); callShowScreen();
@@ -4806,7 +4809,9 @@ html.ios-app #sleepOverlay .sleep-player{ margin-bottom:calc(20px + max(env(safe
       if(currentCallState!=="calling") return;
       callClearPending(); callEnterActive();
     },2000+Math.random()*2000);
-  });
+  }
+  $("menuCallBtn").addEventListener("click", startOutgoingCall);
+  $("chatCallBtn").addEventListener("click", startOutgoingCall);
 
   function addCallMessage(text, duration) {
     var fid = callFid || currentFriendId || "fox";
